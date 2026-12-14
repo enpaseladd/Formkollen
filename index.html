@@ -2,471 +2,316 @@
 <html lang="sv">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Hållning</title>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Handsynt</title>
 <style>
-:root{color-scheme:light dark;--paper:light-dark(#ffffff,#121314);--ink:light-dark(#17181c,#ececea);--mute:light-dark(#5d6169,#9b9ea5);--line:light-dark(#e3e4e7,#2a2c30);--blue:light-dark(#2747c4,#8ea4ff);--soft:light-dark(#f4f5f7,#1b1c1f)}
-*{box-sizing:border-box;min-width:0}
-[hidden]{display:none!important}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 'Public Sans',system-ui,sans-serif}
-.serif{font-family:Literata,Georgia,serif}
-button,.btn{font:600 15px 'Public Sans',sans-serif;min-height:44px;padding:0 14px;border-radius:3px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
-button:focus-visible,.btn:focus-within,a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.btn input{position:absolute;opacity:0;width:1px;height:1px}
-a{color:var(--blue)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+:root{--bg:#0d0b1e;--ink:#f3efff;--acc:#ff4fa3;--sup:#3ad6c4;--mute:#a59fca;--card:#1b1738}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block}
+#hud{position:fixed;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top,0px) + 12px) 14px 12px;display:flex;justify-content:space-between;gap:12px;pointer-events:none;background:linear-gradient(#0d0b1ecc,#0d0b1e00)}
+#note{font-size:46px;font-weight:800;line-height:1;letter-spacing:-1px}
+#state{font-size:13px;color:var(--mute);margin-top:4px}
+.meters{display:grid;gap:6px;font-size:12px;width:150px;color:var(--mute)}
+.bar{height:6px;background:#ffffff22;border-radius:3px;overflow:hidden;margin-top:2px}
+.bar i{display:block;height:100%;width:0;background:var(--sup);border-radius:3px}
+#vib i{background:var(--acc)}
+#openBtn{position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);min-height:44px;padding:0 18px;border-radius:22px;border:0;background:var(--acc);color:#fff;font:600 15px system-ui;box-shadow:0 4px 18px #0008}
+#sheet{position:fixed;left:0;right:0;bottom:0;max-height:75vh;overflow:auto;background:var(--card);border-radius:18px 18px 0 0;padding:18px 16px calc(env(safe-area-inset-bottom,0px) + 18px);transform:translateY(105%);transition:transform .25s;box-shadow:0 -8px 30px #0009}
+#sheet.open{transform:none}
+#sheet h2{margin:0 0 12px;font-size:18px;display:flex;justify-content:space-between;align-items:center}
+#sheet h2 button{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid #ffffff33;background:none;color:var(--ink);font:15px system-ui}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+label{font-size:13px;color:var(--mute);display:grid;gap:4px}
+select{font:16px system-ui;min-height:44px;border-radius:10px;border:1px solid #ffffff33;background:#0d0b1e;color:var(--ink);padding:0 8px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.presets button{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #ffffff33;background:#0d0b1e;color:var(--ink);font:15px system-ui}
+.presets button.on{background:var(--sup);color:#0d0b1e;border-color:var(--sup);font-weight:700}
+.tog{display:flex;align-items:center;justify-content:space-between;min-height:48px;border-top:1px solid #ffffff14;font-size:15px;color:var(--ink)}
+.tog small{display:block;color:var(--mute);font-size:12px}
+.tog input{width:24px;height:24px;accent-color:var(--acc)}
+#start{position:fixed;inset:0;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 70% 20%,#3a1d6b,#0d0b1e 70%)}
+#start .box{max-width:440px}
+#start h1{font-size:48px;line-height:1.05;margin:0 0 12px;letter-spacing:-1px}
+#start h1 span{color:var(--acc)}
+#start ul{padding-left:20px;color:#d8d2f5;margin:0 0 22px}
+#start li{margin-bottom:6px}
+#go{min-height:52px;width:100%;border:0;border-radius:26px;background:var(--acc);color:#fff;font:700 17px system-ui}
+#msg{margin-top:14px;color:var(--sup);min-height:22px;font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<canvas id="cv"></canvas>
+<video id="vid" playsinline muted autoplay style="display:none"></video>
 
-<style>
-header{max-width:1280px;margin:auto;padding:22px 20px 16px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 20px;border-bottom:1px solid var(--line)}
-h1{margin:0;font-size:36px;line-height:1;font-weight:600}
-header p{margin:0;color:var(--mute);font-size:15px;max-width:52ch}
-</style>
-<header>
-  <h1 class="serif">Hållning</h1>
-  <p>Mäter hur någon står och rör sig, och berättar vad forskningen säger att det kan betyda. <a href="#grund">Vad bygger det på?</a></p>
-</header>
-
-<style>
-main{max-width:1280px;margin:auto;padding:20px;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:28px}
-@media(max-width:900px){main{grid-template-columns:minmax(0,1fr);gap:22px}}
-.stage{position:relative;background:#0d0e10;color:#fff;aspect-ratio:4/3;max-height:70vh;width:100%;overflow:hidden;display:grid;place-items:center;border-radius:4px}
-.stage:has(.start:not([hidden])){aspect-ratio:auto;min-height:380px}
-.stage video,.stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.stage canvas{pointer-events:none}
-.mirror video,.mirror canvas{transform:scaleX(-1)}
-.start{position:relative;z-index:2;max-width:640px;width:100%;padding:24px}
-.start h2{margin:0 0 6px;font-size:26px;font-weight:600}
-.start>p{margin:0 0 18px;color:#c4c7cd;max-width:52ch}
-.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
-.way{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;padding:18px;border:1px solid #3a3d44;border-radius:4px;background:#17181b;color:#fff;cursor:pointer;font:inherit;min-height:0}
-.way:hover,.way:focus-visible,.way:focus-within{border-color:#fff}
-.way b{font-size:18px}.way span{color:#b7bac1;font-size:14px;line-height:1.45}
-.way input{position:absolute;opacity:0;width:1px;height:1px}
-.way[disabled]{opacity:.5;cursor:wait}
-.err{color:#ff9b8f;margin:14px 0 0}
-.lost{position:absolute;left:0;right:0;bottom:0;z-index:2;background:rgba(0,0,0,.7);padding:8px 14px;font-size:14px}
-.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
-.base{color:var(--mute);font-size:14px;margin:8px 0 0}
-.base b{color:var(--ink);font-weight:600}
-.meter{display:inline-block;width:80px;height:4px;background:var(--line);vertical-align:middle;margin-left:6px;position:relative}
-.meter i{position:absolute;left:0;top:0;bottom:0;background:var(--ink)}
-</style>
-<style>
-.now{border-bottom:1px solid var(--line);padding-bottom:18px}
-.label{font-size:13px;color:var(--mute);margin:0 0 4px;font-weight:600}
-#head{font-size:clamp(28px,3.4vw,40px);line-height:1.12;margin:0 0 10px;font-weight:600}
-#may{margin:0 0 10px;font-size:17px;max-width:56ch}
-#ev{margin:0;color:var(--mute);font-size:14px}
-.scale{margin:16px 0 0}
-.scale .ends{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
-.scale .ends b{color:var(--ink);font-weight:600}
-.track{position:relative;height:22px;margin:4px 0}
-.track::before{content:'';position:absolute;left:0;right:0;top:10px;height:2px;background:var(--line)}
-.track .mid{position:absolute;left:50%;top:4px;width:1px;height:14px;background:var(--mute)}
-.track .dot{position:absolute;top:4px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--ink);transition:left .4s ease}
-#posT .dot{background:var(--blue)}
-.sig{padding:16px 0;border-bottom:1px solid var(--line)}
-.sig ul{list-style:none;margin:8px 0 0;padding:0}
-.sig li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:15px}
-.sig li:first-child{border-top:0}
-.sig li span{color:var(--mute)}
-.sig li.on{font-weight:600}
-.sig li.on span{color:var(--blue)}
-</style>
-<main>
-  <section>
-    <div class="stage" id="stage">
-      <video id="vid" playsinline muted></video>
-      <canvas id="ov"></canvas>
-      <div class="lost" id="lost" hidden>Ser ingen person. Hela överkroppen och ansiktet behöver synas.</div>
-      <div class="start" id="start">
-        <h2 class="serif">Fråga först</h2>
-        <p id="startTxt">Den som filmas ska veta om det. Allt räknas ut i den här enheten, ingenting sparas eller skickas. Laddar modellen…</p>
-        <div class="ways">
-          <button class="way" id="cam" disabled><b>Live med kameran</b><span>Rikta kameran mot personen, 2–3 meter bort, så att huvud, armar och helst höfter syns.</span></button>
-          <label class="way"><b>Analysera en film</b><span>Välj en film från kamerarullen eller datorn. Du får en tidslinje över hela filmen.</span><input class="pick" type="file" accept="video/*"></label>
-        </div>
-        <p class="err" id="err" hidden></p>
-      </div>
-    </div>
-    <div class="tools" id="tools" hidden>
-      <button id="calib">Sätt ny baslinje</button>
-      <button id="flip" hidden>Byt kamera</button>
-      <label class="btn">Annan film<input class="pick" type="file" accept="video/*"></label>
-    </div>
-    <p class="base" id="base" hidden></p>
-
-<style>
-.trace{margin-top:20px}
-.trace .label{display:flex;justify-content:space-between;gap:10px}
-#tr{width:100%;height:190px;display:block;cursor:default}
-#tr.seek{cursor:pointer}
-.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--mute);margin-top:6px}
-.legend i{display:inline-block;width:14px;height:2px;vertical-align:middle;margin-right:6px;background:var(--ink)}
-.legend i.b{background:var(--blue)}
-#sum{margin-top:18px}
-#sum h3{margin:0 0 8px;font-size:20px;font-weight:600}
-.share{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:6px 10px;align-items:center;font-size:14px}
-.share .bar{display:flex;height:16px}
-.share .bar i{display:block;height:100%}
-.share small{grid-column:2;color:var(--mute);margin-top:-4px}
-</style>
-    <div class="trace" id="trace" hidden>
-      <p class="label"><span>Över tid</span><span id="trHint"></span></p>
-      <canvas id="tr"></canvas>
-      <div class="legend"><span><i></i>Aktivering</span><span><i class="b"></i>Hållning</span><span>Mittlinjen är baslinjen. Strecken under är händelser.</span></div>
-      <div id="sum" hidden></div>
-    </div>
-  </section>
-
-  <aside>
-    <div class="now">
-      <p class="label">Just nu</p>
-      <h2 class="serif" id="head">Väntar på en person</h2>
-      <p id="may">Starta kameran eller välj en film. De första åtta sekunderna blir baslinjen, alltså hur personen står och rör sig när inget särskilt händer.</p>
-      <p id="ev"></p>
-      <div class="scale"><div class="ends"><span>Lugn</span><b>Aktivering</b><span>Uppvarvad</span></div><div class="track" id="actT"><span class="mid"></span><span class="dot" style="left:50%"></span></div></div>
-      <div class="scale"><div class="ends"><span>Sjunken, sluten</span><b>Hållning</b><span>Rak, öppen</span></div><div class="track" id="posT"><span class="mid"></span><span class="dot" style="left:50%"></span></div></div>
-    </div>
-    <div class="sig">
-      <p class="label">Signaler</p>
-      <ul id="sigs"></ul>
-    </div>
-  </aside>
-</main>
-
-<style>
-.grund{max-width:1280px;margin:auto;padding:8px 20px 60px}
-.grund h2{font-size:28px;font-weight:600;margin:20px 0 6px}
-.grund>p{max-width:68ch;margin:0 0 14px}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 36px}
-.src{border-top:1px solid var(--line);padding:14px 0}
-.src h3{margin:0 0 4px;font-size:17px;font-weight:600}
-.src p{margin:0 0 6px;font-size:15px}
-.src a{font-size:14px}
-.rules{background:var(--soft);padding:16px 18px;margin:18px 0 0;max-width:72ch;border-left:3px solid var(--blue)}
-.rules p{margin:0 0 8px}.rules p:last-child{margin:0}
-</style>
-<section class="grund" id="grund">
-  <h2 class="serif">Vad bygger det på?</h2>
-  <p>Appen mäter bara det som syns: fart, hur stor plats kroppen tar, huvudets höjd, axlarna och vad händerna gör. Allt jämförs med personens egen baslinje, eftersom samma hållning kan betyda olika saker hos olika människor. Tolkningarna är formulerade så försiktigt som forskningen kräver.</p>
-  <div class="cols">
-    <div class="src"><h3>Energi syns, känslan syns sämre</h3><p>I rörelser följer upplevd aktivering rörelsens fart och omfång. Om känslan är positiv eller negativ syns mycket svagare. Därför kan appen säga "mycket energi" men inte skilja glädje från ilska.</p><a href="https://doi.org/10.1016/S0010-0277(01)00147-0">Pollick m.fl. 2001, Cognition</a></div>
-    <div class="src"><h3>Hållning och känsla hänger delvis ihop</h3><p>Vissa hållningar hör ihop med vissa känslor, till exempel hopsjunken kropp vid ledsenhet och skam, men mycket förklaras av hur aktiverad personen är.</p><span style="font-size:14px;color:var(--mute)">Wallbott 1998, European Journal of Social Psychology 28(6), s. 879–896</span></div>
-    <div class="src"><h3>Nedstämdhet syns i gången</h3><p>Gång vid ledsenhet och depression är långsammare, med mindre armpendling och mindre upp och ner-rörelse i huvudet.</p><a href="https://mediatum.ub.tum.de/977218">Michalak m.fl. 2009, Psychosomatic Medicine</a></div>
-    <div class="src"><h3>Kroppen säger mer än ansiktet</h3><p>När känslorna är som starkast går det att avgöra om situationen är positiv eller negativ från kroppen, men inte från ansiktet ensamt. Därför tittar appen på kroppen.</p><a href="https://pubmed.ncbi.nlm.nih.gov/23197536/">Aviezer, Trope och Todorov 2012, Science</a></div>
-    <div class="src"><h3>Att röra vid sig själv</h3><p>Hur mycket någon rör vid ansiktet eller kroppen i ett samtal följer ångest i stunden, men människor skiljer sig mycket åt. Därför räknar appen tillfällen jämfört med personens vanliga nivå.</p><a href="https://link.springer.com/article/10.1007/s10919-022-00402-9">Pang m.fl. 2022, Journal of Nonverbal Behavior</a></div>
-    <div class="src"><h3>Sammanhanget avgör</h3><p>Samma uttryck kan betyda olika saker i olika situationer, så en maskin som påstår sig se känslor direkt lovar för mycket. Det är skälet till baslinjen och de försiktiga orden.</p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6640856/">Barrett m.fl. 2019, Psychological Science in the Public Interest</a></div>
-    <div class="src"><h3>Det appen inte påstår</h3><p>Den säger inget om att en viss hållning ändrar hur man mår. Den berömda idén om "power posing" höll inte när den testades i större studier.</p><a href="https://doi.org/10.1177/0956797614553946">Ranehill m.fl. 2015, Psychological Science</a></div>
-    <div class="src"><h3>Översikt</h3><p>Forskningsöversikt om hur kroppsuttryck uppfattas och hur maskiner försöker känna igen dem, inklusive kulturskillnader.</p><a href="https://doi.org/10.1109/T-AFFC.2012.16">Kleinsmith och Bianchi-Berthouze 2013, IEEE Transactions on Affective Computing</a></div>
+<div id="hud">
+  <div><div id="note">–</div><div id="state">Visa händerna</div></div>
+  <div class="meters">
+    <div>Volym<div class="bar" id="vol"><i></i></div></div>
+    <div>Filter<div class="bar" id="flt"><i></i></div></div>
+    <div>Vibrato<div class="bar" id="vib"><i></i></div></div>
   </div>
-  <div class="rules">
-    <p><b>Använd den med kompisar som vet om det, eller på dig själv.</b> Den som filmas ska veta om det och få säga nej.</p>
-    <p><b>Inte på jobbet eller i skolan.</b> EU:s AI-förordning förbjuder AI som läser av människors känslor på arbetsplatser och i utbildning (<a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-5">artikel 5.1 f</a>).</p>
-    <p><b>Inget lämnar enheten.</b> Bilden analyseras i webbläsaren och sparas inte.</p>
+</div>
+
+<button id="openBtn" type="button">Inställningar</button>
+
+<div id="sheet" aria-label="Inställningar">
+  <h2>Inställningar <button id="closeBtn" type="button">Klar</button></h2>
+  <div class="row">
+    <label>Skala<select id="scale"></select></label>
+    <label>Grundton<select id="root"></select></label>
+    <label>Oktaver<select id="octs"><option>1</option><option selected>2</option><option>3</option></select></label>
   </div>
-</section>
+  <label>Ljud</label>
+  <div class="presets" id="presets"></div>
+  <div class="tog"><span>Spela utan nyp<small>Tonen låter så fort höger hand syns (som en theremin)</small></span><input type="checkbox" id="drone"></div>
+  <div class="tog"><span>Glid mellan toner<small>Fri tonhöjd i stället för låsta toner</small></span><input type="checkbox" id="glide"></div>
+  <div class="tog"><span>Eko<small>Lägger ett eko efter tonerna</small></span><input type="checkbox" id="echo" checked></div>
+</div>
+
+<div id="start">
+  <div class="box">
+    <h1>Hand<span>synt</span></h1>
+    <ul>
+      <li><b>Höger hand upp/ner:</b> tonhöjd</li>
+      <li><b>Nyp tumme + pekfinger:</b> spela ton</li>
+      <li><b>Öppna/knyt höger hand:</b> ljust eller dovt ljud</li>
+      <li><b>Vänster hand upp/ner:</b> volym</li>
+      <li><b>Luta vänster hand:</b> vibrato</li>
+    </ul>
+    <button id="go" type="button">Starta kamera och ljud</button>
+    <div id="msg"></div>
+  </div>
+</div>
 
 <script type="module">
-import {PoseLandmarker,FilesetResolver} from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs";
-{
-// ===== READER START =====
-// Mäter observerbara kroppssignaler och jämför dem mot personens egen baslinje.
-// Tolkningen bygger på: aktivering syns i rörelsens fart och omfång (Pollick m.fl. 2001, Wallbott 1998),
-// hopsjunken hållning förknippas med ledsenhet/skam (Wallbott 1998), självberöring med stunds-ångest/stress
-// (Pang m.fl. 2022), långsam gång med lite armpendling med nedstämdhet (Michalak m.fl. 2009).
-const LM={no:0,le7:7,re8:8,ml:9,mr:10,ls:11,rs:12,le:13,re:14,lw:15,rw:16,li:19,ri:20,lh:23,rh:24,la:27,ra:28};
-const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
-const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
-const md=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
-const medianOf=a=>{const b=[...a].sort((x,y)=>x-y);return b.length?b[b.length>>1]:0};
-// Referensvärden när ingen baslinje finns (neutral stående person, framifrån)
-const REF={E:.09,fid:.015,hull:.95,head:.42,ear:.42,lean:6};
-const EVENTS={
-  face:{name:'Hand vid ansiktet',min:500},
-  cross:{name:'Armarna i kors',min:1000},
-  hips:{name:'Händerna i sidan',min:1000},
-  up:{name:'Armarna uppåt',min:400},
-  shrug:{name:'Uppdragna axlar',min:1200},
-  fidget:{name:'Rastlöshet',min:2000},
-  still:{name:'Helt stilla',min:5000},
-  walk:{name:'Går',min:1500}
+import {FilesetResolver, HandLandmarker} from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs";
+
+const $ = s => document.querySelector(s);
+const cv = $('#cv'), ctx = cv.getContext('2d'), vid = $('#vid');
+
+const NAMES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','H'];
+const SCALES = {
+  pent:{n:'Moll-pentatonisk', s:[0,3,5,7,10]},
+  dur:{n:'Dur', s:[0,2,4,5,7,9,11]},
+  moll:{n:'Moll', s:[0,2,3,5,7,8,10]},
+  blues:{n:'Blues', s:[0,3,5,6,7,10]},
+  krom:{n:'Kromatisk', s:[0,1,2,3,4,5,6,7,8,9,10,11]}
 };
-class Reader{
-  constructor(){this.reset()}
-  reset(){Object.assign(this,{sm:{},past:[],win:[],scales:[],base:null,calib:null,ev:{},log:[],trace:[],lastTrace:-1e9,lastT:-1,state:null,cand:null,candN:0,lastRead:-1e9,seen:0})}
-  get b(){return this.base||REF}
-  startCalib(t,auto=false){this.calib={start:t,rows:[],auto}}
-  frame(raw,W,H,t){
-    if(t<this.lastT){const keep=this.base,tr=this.trace.filter(x=>x.t<t),lg=this.log.filter(e=>e.end<t);this.reset();Object.assign(this,{base:keep,trace:tr,log:lg})}
-    const dt=this.lastT<0?0:(t-this.lastT)/1000;this.lastT=t;
-    const P={};for(const k in LM){const q=raw[LM[k]];P[k]={x:q.x*W,y:q.y*H,v:q.visibility??1}}
-    const vis=Math.min(P.ls.v,P.rs.v,P.no.v);
-    if(vis<.5)return {lost:true,P};
-    // utjämnade positioner (tar bort enstaka felbildrutor och skakighet)
-    for(const k in P){const s=this.sm[k],p=P[k];
-      if(!s||dt>.5)this.sm[k]={x:p.x,y:p.y,sx:p.x,sy:p.y};
-      else{s.x+=.5*(p.x-s.x);s.y+=.5*(p.y-s.y);s.sx+=.12*(p.x-s.sx);s.sy+=.12*(p.y-s.sy)}}
-    const S=k=>this.sm[k];
-    const sh=md(S('ls'),S('rs')),hp=md(S('lh'),S('rh')),hipsOk=Math.min(P.lh.v,P.rh.v)>.5;
-    const sw=dist(S('ls'),S('rs')),tl=hipsOk?dist(sh,hp):0;
-    this.scales.push([t,Math.max(sw*1.25,tl)]);while(t-this.scales[0][0]>2000)this.scales.shift();
-    const rawSc=medianOf(this.scales.map(x=>x[1]))||1;
-    // samma person på samma plats: håll skalan från baslinjen så att hopsjunken hållning inte "normaliseras bort"
-    const sc=this.base&&this.base.sc&&Math.abs(rawSc/this.base.sc-1)<.35?this.base.sc:rawSc;
-    // fart: förflyttning över 0,25 s av utjämnade punkter
-    const keys=['no','ls','rs','le','re','lw','rw'];
-    this.past.push({t,p:Object.fromEntries(keys.map(k=>[k,{x:S(k).x,y:S(k).y,v:P[k].v}])),hx:hp.x});
-    while(this.past.length>2&&t-this.past[1].t>=250)this.past.shift();
-    const old=this.past[0],span=(t-old.t)/1000;
-    let E=0,n=0;
-    if(span>.1)for(const k of keys){if(P[k].v<.5)continue;E+=Math.min(6,dist(S(k),old.p[k])/sc/span);n++}
-    E=n?E/n:0;
-    // rastlöshet: snabba små rörelser i händerna (skillnad mellan snabb och långsam utjämning)
-    const fid=['lw','rw'].reduce((a,k)=>a+Math.hypot(S(k).x-S(k).sx,S(k).y-S(k).sy)/sc,0)/2;
-    // öppenhet: hur stor yta överkroppen tar
-    const hullPts=['ls','rs','le','re','lw','rw','no'].map(k=>S(k));if(hipsOk)hullPts.push(S('lh'),S('rh'));
-    const hull=hullArea(hullPts)/(sc*sc);
-    const head=(sh.y-S('no').y)/sc;
-    const ears=[['le7','ls'],['re8','rs']].filter(([e,s])=>P[e].v>.5).map(([e,s])=>(S(s).y-S(e).y)/sc);
-    const ear=ears.length?ears.reduce((a,b)=>a+b,0)/ears.length:null;
-    const lean=hipsOk?Math.abs(Math.atan2(sh.x-hp.x,hp.y-sh.y))*180/Math.PI:null;
-    // gester
-    const hand=k=>P[k].v>.4;
-    const face=['no','ml','mr'];
-    const near=(h)=>Math.min(...face.map(f=>dist(S(h),S(f))))/sc;
-    const touch=(hand('lw')&&Math.min(near('lw'),near('li'))<.28)||(hand('rw')&&Math.min(near('rw'),near('ri'))<.28);
-    const inFront=k=>S(k).y>sh.y&&(!hipsOk||S(k).y<hp.y+.1*sc);
-    const cross=hand('lw')&&hand('rw')&&dist(S('lw'),S('re'))<.5*sw&&dist(S('rw'),S('le'))<.5*sw&&inFront('lw')&&inFront('rw');
-    const akimbo=hipsOk&&hand('lw')&&hand('rw')&&dist(S('lw'),S('lh'))<.35*sc&&dist(S('rw'),S('rh'))<.35*sc&&Math.abs(S('le').x-S('re').x)>1.25*sw;
-    const up=hand('lw')&&hand('rw')&&S('lw').y<S('no').y-.15*sc&&S('rw').y<S('no').y-.15*sc;
-    const trunk=hipsOk?(hp.y-sh.y)/sc:null;
-    const f={t,sc:rawSc,E,fid,hull,head,ear,lean,trunk,touch,cross,akimbo,up,hx:hp.x/sc,wx:(S('lw').x-hp.x)/sc,vis};
-    this.win.push(f);while(t-this.win[0].t>2500)this.win.shift();
-    this.seen+=dt;
-    if(!this.base&&!this.calib)this.startCalib(t,true);
-    if(this.calib){this.calib.rows.push(f);if(t-this.calib.start>=8000)this.finishCalib()}
-    const A=this.aggregate();
-    this.events(f,A,t);
-    const reading=this.read(A,t);
-    if(t-this.lastTrace>=200){this.lastTrace=t;this.trace.push({t,act:A.act,pos:A.pos});if(this.trace.length>20000)this.trace.shift()}
-    return {P,S:this.sm,f,A,reading,sc}}
-  aggregate(){
-    const w=this.win,m=k=>medianOf(w.filter(x=>x[k]!=null).map(x=>x[k]));
-    const E=w.reduce((a,x)=>a+x.E,0)/w.length,fid=m('fid'),hull=m('hull'),head=m('head'),ear=w.some(x=>x.ear!=null)?m('ear'):null,trunk=w.some(x=>x.trunk!=null)?m('trunk'):null,lean=w.some(x=>x.lean!=null)?m('lean'):null;
-    const b=this.b;
-    const act=cl(Math.log2((E+.04)/(b.E+.04)),-2,2);
-    const zHead=cl((head-b.head)/.12,-2,2),zHull=cl(Math.log2(hull/b.hull)*1.5,-2,2),zLean=lean!=null&&b.lean!=null?cl(-(lean-b.lean)/12,-2,0):0;
-    const pos=cl((zHead*1.2+zHull+zLean)/2.6,-2,2);
-    const tense=ear!=null&&b.ear?(ear-b.ear)/b.ear:0;
-    // axlarna åker upp mot öronen OCH bort från höfterna (annars är det huvudet som sjunker)
-    const rise=trunk!=null&&b.trunk!=null?trunk-b.trunk:null;
-    const shrug=rise!=null?tense<-.17&&rise>.04:tense<-.3;
-    const fidR=fid/(b.fid||REF.fid);
-    // gång: höften flyttar sig i sidled
-    const hxs=w.map(x=>x.hx),span=(w[w.length-1].t-w[0].t)/1000||1;
-    const walkV=Math.abs(hxs[hxs.length-1]-hxs[0])/span;
-    const swing=Math.max(...w.map(x=>x.wx))-Math.min(...w.map(x=>x.wx));
-    return {E,fid,hull,head,ear,lean,shrug,act,pos,tense,fidR,walk:walkV>.45,walkV,swing}}
-  finishCalib(){
-    const r=this.calib.rows,m=k=>{const v=r.filter(x=>x[k]!=null).map(x=>x[k]);return v.length?medianOf(v):null};
-    const auto=this.calib.auto;
-    this.base={auto,sc:m('sc'),E:Math.max(.05,r.reduce((a,x)=>a+x.E,0)/r.length),fid:Math.max(.01,m('fid')),hull:m('hull'),head:m('head'),ear:m('ear'),lean:m('lean'),trunk:m('trunk')};
-    this.calib=null;this.onCalib&&this.onCalib(this.base)}
-  events(f,A,t){
-    const on={face:f.touch,cross:f.cross,hips:f.akimbo,up:f.up,shrug:A.shrug,fidget:A.fidR>2.2&&A.act<1.2&&!A.walk,still:A.E<Math.max(.06,this.b.E*.35),walk:A.walk};
-    for(const k in on){
-      const e=this.ev[k]||(this.ev[k]={since:null,active:null,offSince:null});
-      if(on[k]){e.offSince=null;if(e.since==null)e.since=t;
-        if(!e.active&&t-e.since>=EVENTS[k].min){e.active={type:k,start:e.since,end:t};this.log.push(e.active);this.onEvent&&this.onEvent(e.active)}
-        if(e.active)e.active.end=t}
-      else{if(e.offSince==null)e.offSince=t;if(t-e.offSince>400){e.since=null;e.active=null}}}
+const PRESETS = {
+  mjuk:{n:'Mjuk', w1:'sine', w2:'triangle', det:0, oct2:1, mix:.5, q:2},
+  varm:{n:'Varm', w1:'sawtooth', w2:'sawtooth', det:12, oct2:1, mix:.7, q:6},
+  retro:{n:'Retro', w1:'square', w2:'square', det:0, oct2:.5, mix:.35, q:4},
+  glas:{n:'Glas', w1:'triangle', w2:'sine', det:0, oct2:2, mix:.45, q:3},
+  bas:{n:'Bas', w1:'sawtooth', w2:'square', det:-7, oct2:.5, mix:.6, q:9}
+};
+
+const set = {scale:'pent', root:9, octs:2, preset:'varm', drone:false, glide:false, echo:true};
+try { Object.assign(set, JSON.parse(localStorage.getItem('handsynt') || '{}')); } catch(e) {}
+const save = () => { try { localStorage.setItem('handsynt', JSON.stringify(set)); } catch(e) {} };
+
+/* ---------- Inställningar ---------- */
+$('#scale').innerHTML = Object.entries(SCALES).map(([k,v]) => `<option value="${k}">${v.n}</option>`).join('');
+$('#root').innerHTML = NAMES.map((n,i) => `<option value="${i}">${n}</option>`).join('');
+$('#scale').value = set.scale; $('#root').value = set.root; $('#octs').value = set.octs;
+$('#drone').checked = set.drone; $('#glide').checked = set.glide; $('#echo').checked = set.echo;
+const drawPresets = () => $('#presets').innerHTML = Object.entries(PRESETS)
+  .map(([k,v]) => `<button type="button" data-p="${k}" class="${k===set.preset?'on':''}">${v.n}</button>`).join('');
+drawPresets();
+$('#presets').addEventListener('click', e => { const p = e.target.dataset.p; if (!p) return; set.preset = p; drawPresets(); applyPreset(); save(); });
+$('#scale').onchange = e => { set.scale = e.target.value; save(); };
+$('#root').onchange = e => { set.root = +e.target.value; save(); };
+$('#octs').onchange = e => { set.octs = +e.target.value; save(); };
+$('#drone').onchange = e => { set.drone = e.target.checked; save(); };
+$('#glide').onchange = e => { set.glide = e.target.checked; save(); };
+$('#echo').onchange = e => { set.echo = e.target.checked; applyEcho(); save(); };
+$('#openBtn').onclick = () => $('#sheet').classList.add('open');
+$('#closeBtn').onclick = () => $('#sheet').classList.remove('open');
+
+/* ---------- Ljudmotor ---------- */
+let ac, o1, o2, g2, filt, amp, master, lfo, lfoG, dly, fb, wet;
+function initAudio() {
+  ac = new (window.AudioContext || window.webkitAudioContext)();
+  o1 = ac.createOscillator(); o2 = ac.createOscillator(); g2 = ac.createGain();
+  filt = ac.createBiquadFilter(); filt.type = 'lowpass'; filt.frequency.value = 1500;
+  amp = ac.createGain(); amp.gain.value = 0;
+  master = ac.createGain(); master.gain.value = .7;
+  const comp = ac.createDynamicsCompressor();
+  lfo = ac.createOscillator(); lfo.frequency.value = 5.5; lfoG = ac.createGain(); lfoG.gain.value = 0;
+  lfo.connect(lfoG); lfoG.connect(o1.frequency); lfoG.connect(o2.frequency);
+  o1.connect(filt); o2.connect(g2); g2.connect(filt);
+  filt.connect(amp); amp.connect(master); master.connect(comp); comp.connect(ac.destination);
+  dly = ac.createDelay(1); dly.delayTime.value = .33; fb = ac.createGain(); fb.gain.value = .38; wet = ac.createGain();
+  amp.connect(dly); dly.connect(fb); fb.connect(dly); dly.connect(wet); wet.connect(master);
+  [o1, o2, lfo].forEach(o => o.start());
+  applyPreset(); applyEcho();
+}
+function applyPreset() {
+  if (!ac) return;
+  const p = PRESETS[set.preset];
+  o1.type = p.w1; o2.type = p.w2; o2.detune.value = p.det; g2.gain.value = p.mix; filt.Q.value = p.q;
+}
+function applyEcho() { if (wet) wet.gain.setTargetAtTime(set.echo ? .32 : 0, ac.currentTime, .05); }
+
+const mtof = m => 440 * 2 ** ((m - 69) / 12);
+function setSound(on, midi, vol, cutoff, vib) {
+  const t = ac.currentTime, f = mtof(midi), p = PRESETS[set.preset];
+  const tc = set.glide ? .06 : .008;
+  o1.frequency.setTargetAtTime(f, t, tc);
+  o2.frequency.setTargetAtTime(f * p.oct2, t, tc);
+  filt.frequency.setTargetAtTime(cutoff, t, .03);
+  lfoG.gain.setTargetAtTime(vib * f * .035, t, .05);
+  amp.gain.setTargetAtTime(on ? .5 : 0, t, on ? .012 : .09);
+  master.gain.setTargetAtTime(vol, t, .04);
+}
+
+/* ---------- Handigenkänning ---------- */
+let hl;
+async function initHands() {
+  const fs = await FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
+  const opts = d => ({
+    baseOptions:{modelAssetPath:"https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task", delegate:d},
+    runningMode:'VIDEO', numHands:2, minHandDetectionConfidence:.5, minTrackingConfidence:.5
+  });
+  try { hl = await HandLandmarker.createFromOptions(fs, opts('GPU')); }
+  catch(e) { hl = await HandLandmarker.createFromOptions(fs, opts('CPU')); }
+}
+
+$('#go').onclick = async () => {
+  const msg = $('#msg');
+  try {
+    initAudio(); await ac.resume();
+    msg.textContent = 'Startar kameran…';
+    const stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:'user', width:{ideal:640}, height:{ideal:480}}, audio:false});
+    vid.srcObject = stream; await vid.play();
+    msg.textContent = 'Laddar handmodellen…';
+    await initHands();
+    $('#start').style.display = 'none';
+    requestAnimationFrame(loop);
+  } catch(e) {
+    msg.textContent = 'Något gick fel: ' + (e.message || e) + '. Kolla att sidan får använda kameran.';
   }
-  active(k){return !!(this.ev[k]&&this.ev[k].active)}
-  // Tolkning: ändras först när ett nytt läge har hållit i sig en stund (ingen fladdrande text)
-  read(A,t){
-    if(t-this.lastRead<1000)return this.state;this.lastRead=t;
-    const lvl=v=>v>.8?2:v<-.8?0:1;
-    const now=t,recent=k=>this.log.filter(e=>e.type===k&&now-e.end<20000).length;
-    const key=[this.active('still')?0:lvl(A.act),lvl(A.pos),(recent('face')>=2||this.active('fidget')||this.active('shrug'))?1:0,A.walk?1:0].join('');
-    if(key===this.cand)this.candN++;else{this.cand=key;this.candN=1}
-    if(!this.state||this.candN>=2){const nx=describe(A,key,this);if(this.state&&nx.head!==this.state.head)this.changes=(this.changes||0)+1;this.state=nx}
-    return this.state}
-}
-function hullArea(pts){
-  const p=[...pts].sort((a,b)=>a.x-b.x||a.y-b.y);if(p.length<3)return 0;
-  const cr=(o,a,b)=>(a.x-o.x)*(b.y-o.y)-(a.y-o.y)*(b.x-o.x);
-  const lo=[],up=[];for(const q of p){while(lo.length>=2&&cr(lo[lo.length-2],lo[lo.length-1],q)<=0)lo.pop();lo.push(q)}
-  for(const q of p.reverse()){while(up.length>=2&&cr(up[up.length-2],up[up.length-1],q)<=0)up.pop();up.push(q)}
-  const h=lo.slice(0,-1).concat(up.slice(0,-1));let a=0;for(let i=0;i<h.length;i++){const j=(i+1)%h.length;a+=h[i].x*h[j].y-h[j].x*h[i].y}return Math.abs(a)/2}
-// Text till människor. Varje läsning säger vad den bygger på och hur säker den är.
-function describe(A,key,R){
-  const [a,p,tension,walk]=key.split('').map(Number);
-  const ev=[];
-  if(a===2)ev.push('mycket rörelse');else if(a===0)ev.push('lite rörelse');
-  if(p===0)ev.push('hopsjunken eller sluten hållning');else if(p===2)ev.push('rak och öppen hållning');
-  if(R.active('shrug'))ev.push('uppdragna axlar');
-  if(R.active('fidget'))ev.push('små snabba handrörelser');
-  const touches=R.log.filter(e=>e.type==='face'&&R.lastT-e.end<20000).length;
-  if(touches>=2)ev.push(`rört vid ansiktet ${touches} gånger`);
-  let head,may,strength;
-  if(walk&&a===0&&p===0){head='Tung gång.';may='Långsam gång med hängande huvud förknippas med nedstämdhet, men kan lika gärna vara trötthet.';strength='visst stöd'}
-  else if(walk&&a===2){head='Rask gång.';may='Snabb gång med mycket armpendling ses både vid glädje och ilska. Kroppen säger mer om energin än om känslan.';strength='visst stöd'}
-  else if(a===2&&p===2){head='Uppspelt och utåtriktad.';may='Hög aktivering med öppen hållning passar med entusiasm eller glädje, men ilska ser ofta likadan ut i kroppen.';strength='stöd för energin, svagt för vilken känsla'}
-  else if(a===2&&p===0){head='Uppvarvad men sluten.';may='Mycket rörelse i en hopdragen hållning kan vara oro eller obehag.';strength='svagt stöd'}
-  else if(a===2){head='Mycket energi.';may='Personen är aktiverad. Om det är glädje, iver eller irritation går inte att avgöra från kroppen ensam.';strength='stöd för energin'}
-  else if(a===0&&p===0){head='Låg energi, sjunken hållning.';may='Mönstret förknippas med ledsenhet eller nedstämdhet, men trötthet och avslappning ser likadant ut.';strength='visst stöd'}
-  else if(a===0&&p===2){head='Lugn och samlad.';may='Lite rörelse med rak hållning tyder på ett lugnt, avvaktande läge.';strength='visst stöd'}
-  else if(a===0){head='Lugn.';may='Lite rörelse. Kan vara avslappning, koncentration eller trötthet.';strength='stöd för energin'}
-  else if(p===0){head='Något hopsjunken.';may='Hållningen är lägre än baslinjen. Ensamt säger det lite, men tillsammans med låg energi kan det vara nedstämdhet.';strength='svagt stöd'}
-  else if(p===2){head='Rak och öppen.';may='Mer utrymme och högre huvud än baslinjen. Ses ofta när någon känner sig säker eller stolt.';strength='svagt stöd'}
-  else{head='Neutralt läge.';may='Inget som sticker ut jämfört med baslinjen.';strength=''}
-  if(tension&&head!=='Neutralt läge.')may+=' Tecknen på spänning (självberöring, rastlöshet eller uppdragna axlar) hänger i studier ihop med stress eller oro i stunden.';
-  else if(tension){head='Neutralt, men lite spänd?';may='Energi och hållning är som vanligt, men självberöring, rastlöshet eller uppdragna axlar hänger i studier ihop med stress eller oro i stunden.';strength='svagt stöd'}
-  return {head,may,ev,strength,key}
-}
-// ===== READER END =====
+};
 
+/* ---------- Geometri ---------- */
+const dist = (a,b) => Math.hypot(a.x-b.x, a.y-b.y);
+let W = 0, H = 0, dpr = 1;
+function resize() { dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W*dpr; cv.height = H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
+addEventListener('resize', resize); resize();
 
-// ===== UI START =====
-const WASM="https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm";
-const MODEL="https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task";
-const $=id=>document.getElementById(id);
-const video=$('vid'),canvas=$('ov'),ctx=canvas.getContext('2d'),stage=$('stage'),tr=$('tr'),tctx=tr.getContext('2d');
-const BONES=[[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24],[23,25],[25,27],[24,26],[26,28],[15,19],[16,20]];
-const R=new Reader();
-let lmk,mode=null,running=false,lastTs=-1,lastVT=-1,facing='user',wake=null,lastUI=0;
-const fmt=ms=>{const s=Math.max(0,Math.round(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
-const css=n=>getComputedStyle(document.body).getPropertyValue(n).trim();
-
-// signallistan
-const SIG=['face','cross','hips','up','shrug','fidget','still','walk'];
-$('sigs').innerHTML=SIG.map(k=>`<li id="s-${k}">${EVENTS[k].name}<span>0</span></li>`).join('');
-function renderSigs(){
-  for(const k of SIG){const n=R.log.filter(e=>e.type===k).length,li=$('s-'+k),on=R.active(k);
-    li.className=on?'on':'';li.lastChild.textContent=on?'nu':n?(n===1?'1 gång':n+' gånger'):'–'}}
-
-function renderNow(o){
-  const r=o.reading,A=o.A;
-  if(r){$('head').textContent=r.head;$('may').textContent=r.may;
-    $('ev').textContent=(r.ev.length?'Bygger på: '+r.ev.join(', ')+'. ':'')+(r.strength?'Stöd i forskningen: '+r.strength+'.':'')+(R.base&&!R.calib?'':' Baslinjen sätts fortfarande.')}
-  const put=(id,v)=>$(id).querySelector('.dot').style.left=(50+v/2*46)+'%';
-  put('actT',R.active('still')?-1.6:A.act);put('posT',A.pos);
+function cover() {
+  const vw = vid.videoWidth || 640, vh = vid.videoHeight || 480;
+  const s = Math.max(W/vw, H/vh), dw = vw*s, dh = vh*s;
+  return {dw, dh, ox:(W-dw)/2, oy:(H-dh)/2};
 }
-function renderBase(t){
-  const b=$('base');b.hidden=false;
-  if(R.calib){const p=Math.min(1,(t-R.calib.start)/8000);b.innerHTML=`<b>Sätter baslinjen</b> – be personen stå eller sitta som vanligt. <span class="meter"><i style="width:${p*100}%"></i></span>`}
-  else if(R.base)b.innerHTML=`<b>Baslinje satt</b>${R.base.auto?' automatiskt från de första sekunderna':''}. Allt jämförs med den. Byter ni plats eller person, sätt en ny.`;
-}
+// Från videokoordinater (0–1) till skärmens (spegelvänd) koordinater 0–1
+function toScreen(lm, c) { return lm.map(p => ({x:(W - (c.ox + p.x*c.dw))/W, y:(c.oy + p.y*c.dh)/H})); }
 
-// tidslinjen: aktivering (bläck) och hållning (blått) mot baslinjen, händelser som streck under
-function drawTrace(){
-  const dpr=window.devicePixelRatio||1,W=tr.clientWidth,H=tr.clientHeight;
-  if(tr.width!==W*dpr){tr.width=W*dpr;tr.height=H*dpr}
-  tctx.setTransform(dpr,0,0,dpr,0,0);tctx.clearRect(0,0,W,H);
-  const ink=css('--ink')||'#17181c',blue=css('--blue')||'#2747c4',line=css('--line')||'#e3e4e7',mute=css('--mute')||'#5d6169';
-  const pts=R.trace;if(!pts.length)return;
-  const now=mode==='file'?Math.max(video.duration*1000||0,pts[pts.length-1].t):pts[pts.length-1].t;
-  const t0=mode==='file'?0:Math.max(0,now-90000),span=Math.max(10000,now-t0);
-  const top=8,ph=110,evTop=ph+top+14,x=t=>(t-t0)/span*(W-2)+1,y=v=>top+ph/2-v/2*(ph/2);
-  tctx.strokeStyle=line;tctx.lineWidth=1;tctx.beginPath();tctx.moveTo(0,y(0));tctx.lineTo(W,y(0));tctx.stroke();
-  const plot=(k,c)=>{tctx.strokeStyle=c;tctx.lineWidth=2;tctx.beginPath();let st=false;for(const p of pts){if(p.t<t0)continue;const X=x(p.t),Y=y(p[k]);st?tctx.lineTo(X,Y):(tctx.moveTo(X,Y),st=true)}tctx.stroke()};
-  plot('act',ink);plot('pos',blue);
-  const rows=['face','cross','fidget','shrug','up','hips','walk'];
-  tctx.font='11px "Public Sans",sans-serif';tctx.textBaseline='middle';
-  const used=rows.filter(k=>R.log.some(e=>e.type===k));
-  used.forEach((k,i)=>{const yy=evTop+i*12;tctx.fillStyle=mute;
-    for(const e of R.log)if(e.type===k&&e.end>=t0){tctx.fillStyle=ink;tctx.fillRect(x(e.start),yy-3,Math.max(2,x(e.end)-x(e.start)),6)}});
-  if(used.length){tctx.fillStyle=mute;tctx.textAlign='right';used.forEach((k,i)=>tctx.fillText(EVENTS[k].name,W-2,evTop+i*12));tctx.textAlign='left'}
-  if(mode==='file'){tctx.strokeStyle=blue;tctx.lineWidth=1;const cx=x(video.currentTime*1000);tctx.beginPath();tctx.moveTo(cx,0);tctx.lineTo(cx,H);tctx.stroke()}
-  $('trHint').textContent=mode==='file'?'Tryck i grafen för att hoppa i filmen':'Senaste 90 sekunderna';
+const TOP = .16, BOT = .86;
+function scaleNotes() {
+  const sc = SCALES[set.scale].s, list = [];
+  for (let o = 0; o < set.octs; o++) for (const s of sc) list.push(s + 12*o);
+  list.push(12*set.octs);
+  return list.map(s => 57 + set.root - 9 + s); // grundton runt A3
 }
-function summary(){
-  const pts=R.trace.filter(p=>!R.base||p.t>0);if(pts.length<20)return;
-  const share=(k)=>{let lo=0,mid=0,hi=0;for(const p of pts){p[k]<-.8?lo++:p[k]>.8?hi++:mid++}const n=pts.length;return [lo/n,mid/n,hi/n]};
-  const a=share('act'),p=share('pos'),ink=css('--ink'),blue=css('--blue'),line=css('--line');
-  const bar=(s,c)=>`<div class="bar"><i style="width:${s[0]*100}%;background:${c};opacity:.35"></i><i style="width:${s[1]*100}%;background:${line}"></i><i style="width:${s[2]*100}%;background:${c}"></i></div>`;
-  const pc=v=>Math.round(v*100)+' %';
-  const cnt=SIG.filter(k=>k!=='still').map(k=>[k,R.log.filter(e=>e.type===k).length]).filter(x=>x[1]);
-  $('sum').hidden=false;
-  $('sum').innerHTML=`<h3 class="serif">Hela filmen</h3><div class="share">
-    <span>Aktivering</span>${bar(a,ink)}<small>lugn ${pc(a[0])}, som baslinjen ${pc(a[1])}, uppvarvad ${pc(a[2])}</small>
-    <span>Hållning</span>${bar(p,blue)}<small>sjunken ${pc(p[0])}, som baslinjen ${pc(p[1])}, rak och öppen ${pc(p[2])}</small></div>
-    <p style="font-size:15px;margin:12px 0 0">${cnt.length?cnt.map(([k,n])=>`${EVENTS[k].name}: ${n} ${n===1?'gång':'gånger'}`).join(' · '):'Inga särskilda signaler under filmen.'}</p>`
+function yToMidi(y, notes) {
+  const t = Math.min(1, Math.max(0, 1 - (y - TOP)/(BOT - TOP))) * (notes.length - 1);
+  if (set.glide) { const i = Math.floor(t), fr = t - i; return notes[i] + ((notes[i+1] ?? notes[i]) - notes[i]) * fr; }
+  return notes[Math.round(t)];
 }
-tr.addEventListener('click',e=>{if(mode!=='file'||!video.duration)return;const r=tr.getBoundingClientRect();video.currentTime=Math.max(0,(e.clientX-r.left)/r.width*video.duration);if(video.paused)video.play().catch(()=>{})});
+const noteY = (i, n) => BOT - (i/(n-1)) * (BOT - TOP);
 
-function drawPose(o,raw){
-  const W=canvas.width,H=canvas.height,u=W/640;ctx.clearRect(0,0,W,H);
-  const p=i=>({x:raw[i].x*W,y:raw[i].y*H,v:raw[i].visibility??1});
-  ctx.lineCap='round';ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=1.6*u;
-  for(const [a,b] of BONES){const A=p(a),B=p(b);if(A.v<.4||B.v<.4)continue;ctx.beginPath();ctx.moveTo(A.x,A.y);ctx.lineTo(B.x,B.y);ctx.stroke()}
-  ctx.fillStyle='rgba(255,255,255,.8)';for(const i of [0,11,12,13,14,15,16,23,24]){const A=p(i);if(A.v<.4)continue;ctx.beginPath();ctx.arc(A.x,A.y,2.6*u,0,7);ctx.fill()}
-  // markera kroppsdelen bakom en aktiv signal
-  const ring=(i,r)=>{const A=p(i);if(A.v<.4)return;ctx.strokeStyle='#8ea4ff';ctx.lineWidth=2.2*u;ctx.beginPath();ctx.arc(A.x,A.y,r*u,0,7);ctx.stroke()};
-  if(R.active('face')||R.active('cross')||R.active('hips')||R.active('fidget')||R.active('up')){ring(15,14);ring(16,14)}
-  if(R.active('shrug')){ring(11,12);ring(12,12)}
-}
+/* ---------- Huvudloop ---------- */
+const sm = {y:.5, open:1.4, vol:.7, vib:0};
+const ease = (k, v, a=.45) => sm[k] += (v - sm[k]) * a;
+let pinched = false, lastT = -1, res = null;
+const LINKS = [[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[17,18],[18,19],[19,20],[0,17]];
 
-const clock=()=>mode==='file'?video.currentTime*1000:performance.now();
-function loop(){
-  if(!running)return;
-  if(video.readyState>=2&&!video.paused&&video.currentTime!==lastVT){
-    lastVT=video.currentTime;let ts=performance.now();if(ts<=lastTs)ts=lastTs+1;lastTs=ts;
-    const res=lmk.detectForVideo(video,ts),lm=res.landmarks&&res.landmarks[0],t=clock();
-    if(lm){const o=R.frame(lm,canvas.width,canvas.height,t);$('lost').hidden=!o.lost;
-      if(!o.lost){drawPose(o,lm);if(t-lastUI>250||t<lastUI){lastUI=t;renderNow(o);renderSigs();renderBase(t)}}}
-    else{ctx.clearRect(0,0,canvas.width,canvas.height);$('lost').hidden=false}
-    drawTrace()
+function loop() {
+  requestAnimationFrame(loop);
+  if (vid.readyState >= 2 && vid.currentTime !== lastT) { lastT = vid.currentTime; res = hl.detectForVideo(vid, performance.now()); }
+  const c = cover();
+
+  // Kamerabild, spegelvänd och lite mörkad
+  ctx.save(); ctx.translate(W, 0); ctx.scale(-1, 1);
+  ctx.drawImage(vid, c.ox, c.oy, c.dw, c.dh); ctx.restore();
+  ctx.fillStyle = 'rgba(13,11,30,.55)'; ctx.fillRect(0, 0, W, H);
+
+  // Dela upp händerna: höger halva = ton, vänster halva = kontroll
+  const hands = (res?.landmarks || []).map(l => toScreen(l, c)).sort((a,b) => a[9].x - b[9].x);
+  let pitchH = null, ctrlH = null;
+  if (hands.length === 2) { ctrlH = hands[0]; pitchH = hands[1]; }
+  else if (hands.length === 1) { if (hands[0][9].x > .5) pitchH = hands[0]; else ctrlH = hands[0]; }
+
+  const notes = scaleNotes();
+  let on = false, midi = notes[0], name = '–';
+
+  if (pitchH) {
+    const size = dist(pitchH[0], pitchH[9]) || .1;
+    const pinch = dist(pitchH[4], pitchH[8]) / size;
+    if (!pinched && pinch < .32) pinched = true; else if (pinched && pinch > .5) pinched = false;
+    const open = [12,16,20].reduce((s,i) => s + dist(pitchH[0], pitchH[i]), 0) / 3 / size;
+    ease('open', open); ease('y', (pitchH[4].y + pitchH[8].y) / 2, .6);
+    midi = yToMidi(sm.y, notes);
+    on = set.drone || pinched;
+    const r = Math.round(midi);
+    name = NAMES[((r % 12) + 12) % 12] + (Math.floor(r/12) - 1);
+  } else pinched = false;
+
+  if (ctrlH) {
+    ease('vol', Math.min(1, Math.max(0, 1 - (ctrlH[9].y - TOP)/(BOT - TOP))) * .95 + .05, .3);
+    const ang = Math.atan2(ctrlH[9].x - ctrlH[0].x, ctrlH[0].y - ctrlH[9].y); // 0 = upprätt
+    ease('vib', Math.min(1, Math.max(0, (Math.abs(ang) - .25) / .9)), .3);
+  } else ease('vib', 0, .1);
+
+  const openT = Math.min(1, Math.max(0, (sm.open - .9) / 1.0));
+  const cutoff = 250 * 2 ** (openT * 5.2);
+  setSound(on, midi, sm.vol, cutoff, sm.vib);
+
+  // Tonlinjer på höger sida
+  const curIdx = notes.indexOf(Math.round(midi));
+  notes.forEach((m, i) => {
+    const y = noteY(i, notes.length) * H, root = (m - notes[0]) % 12 === 0, hit = pitchH && on && i === curIdx && !set.glide;
+    ctx.strokeStyle = hit ? '#ff4fa3' : root ? 'rgba(58,214,196,.55)' : 'rgba(255,255,255,.16)';
+    ctx.lineWidth = hit ? 4 : root ? 2 : 1;
+    ctx.beginPath(); ctx.moveTo(W*.5, y); ctx.lineTo(W, y); ctx.stroke();
+    ctx.fillStyle = hit ? '#ff4fa3' : root ? '#3ad6c4' : 'rgba(255,255,255,.5)';
+    ctx.font = (hit ? '700 15px' : '12px') + ' system-ui'; ctx.textAlign = 'right';
+    ctx.fillText(NAMES[m % 12], W - 10, y - 4);
+  });
+  // Mittlinje + volymstapel på vänster sida
+  ctx.strokeStyle = 'rgba(255,255,255,.12)'; ctx.setLineDash([6,8]);
+  ctx.beginPath(); ctx.moveTo(W*.5, TOP*H); ctx.lineTo(W*.5, BOT*H); ctx.stroke(); ctx.setLineDash([]);
+  const vx = 16, vh = (BOT - TOP) * H;
+  ctx.fillStyle = 'rgba(255,255,255,.1)'; ctx.fillRect(vx, TOP*H, 8, vh);
+  ctx.fillStyle = '#3ad6c4'; ctx.fillRect(vx, TOP*H + vh*(1 - sm.vol), 8, vh*sm.vol);
+  ctx.save(); ctx.translate(vx + 22, BOT*H); ctx.rotate(-Math.PI/2);
+  ctx.fillStyle = 'rgba(255,255,255,.5)'; ctx.font = '12px system-ui'; ctx.textAlign = 'left';
+  ctx.fillText('VOLYM – vänster hand', 0, 0); ctx.restore();
+
+  // Händer
+  const drawHand = (h, col) => {
+    ctx.strokeStyle = col; ctx.lineWidth = 3; ctx.globalAlpha = .8;
+    ctx.beginPath(); LINKS.forEach(([a,b]) => { ctx.moveTo(h[a].x*W, h[a].y*H); ctx.lineTo(h[b].x*W, h[b].y*H); }); ctx.stroke();
+    ctx.globalAlpha = 1; ctx.fillStyle = col;
+    h.forEach(p => { ctx.beginPath(); ctx.arc(p.x*W, p.y*H, 3.5, 0, 7); ctx.fill(); });
+  };
+  if (ctrlH) drawHand(ctrlH, '#3ad6c4');
+  if (pitchH) {
+    drawHand(pitchH, '#ff4fa3');
+    const mx = (pitchH[4].x + pitchH[8].x)/2*W, my = (pitchH[4].y + pitchH[8].y)/2*H;
+    ctx.beginPath(); ctx.arc(mx, my, on ? 18 : 11, 0, 7);
+    ctx.fillStyle = on ? 'rgba(255,79,163,.85)' : 'rgba(255,255,255,.25)'; ctx.fill();
   }
-  requestAnimationFrame(loop)
-}
-async function keepAwake(){try{if(navigator.wakeLock&&!wake){wake=await navigator.wakeLock.request('screen');wake.addEventListener('release',()=>wake=null)}}catch(e){}}
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&mode==='cam')keepAwake()});
-function begin(m){mode=m;R.reset();lastUI=0;$('start').hidden=true;$('tools').hidden=false;$('trace').hidden=false;$('sum').hidden=true;
-  stage.classList.toggle('mirror',m==='cam'&&facing==='user');if(!running){running=true;requestAnimationFrame(loop)}}
-function fail(msg){$('start').hidden=false;$('err').hidden=false;$('err').textContent=msg}
-async function startCam(){
-  if(!lmk)return;
-  try{
-    if(video.srcObject)video.srcObject.getTracks().forEach(t=>t.stop());
-    video.removeAttribute('src');video.controls=false;
-    video.srcObject=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing,height:{ideal:720}},audio:false});
-    await video.play();begin('cam');keepAwake();
-    navigator.mediaDevices.enumerateDevices().then(d=>{$('flip').hidden=d.filter(x=>x.kind==='videoinput').length<2}).catch(()=>{});
-  }catch(e){fail(e&&e.name==='NotAllowedError'?'Kameran är blockerad. Tillåt kameran för den här sidan i webbläsarens inställningar och ladda om.'
-    :e&&e.name==='NotFoundError'?'Hittar ingen kamera på den här enheten.':'Kameran gick inte att starta. Ladda om sidan och försök igen.')}
-}
-function openVideo(f){
-  if(!f)return;
-  if(!f.type.startsWith('video/')){fail('Det där var ingen film. Välj en videofil, till exempel MP4 eller MOV.');return}
-  if(!lmk){fail('Modellen laddar fortfarande. Vänta några sekunder.');return}
-  if(video.srcObject){video.srcObject.getTracks().forEach(t=>t.stop());video.srcObject=null}
-  if(wake){wake.release();wake=null}
-  video.src=URL.createObjectURL(f);video.controls=true;$('flip').hidden=true;
-  video.play().then(()=>begin('file')).catch(()=>fail('Filmen gick inte att spela upp. MP4 fungerar säkrast.'))
-}
-video.addEventListener('loadedmetadata',()=>{canvas.width=video.videoWidth;canvas.height=video.videoHeight;stage.style.aspectRatio=video.videoWidth+'/'+video.videoHeight});
-video.addEventListener('ended',()=>{summary();drawTrace()});
-video.addEventListener('pause',()=>{if(mode==='file'&&R.trace.length>20)summary()});
-$('cam').addEventListener('click',startCam);
-$('flip').addEventListener('click',()=>{facing=facing==='user'?'environment':'user';startCam()});
-$('calib').addEventListener('click',()=>{R.startCalib(clock());renderBase(clock())});
-document.querySelectorAll('.pick').forEach(i=>i.addEventListener('change',e=>{openVideo(e.target.files[0]);e.target.value=''}));
-addEventListener('resize',drawTrace);
 
-try{
-  const fs=await FilesetResolver.forVisionTasks(WASM);
-  const opts=d=>({baseOptions:{modelAssetPath:MODEL,delegate:d},runningMode:'VIDEO',numPoses:1});
-  try{lmk=await PoseLandmarker.createFromOptions(fs,opts('GPU'))}catch(e){lmk=await PoseLandmarker.createFromOptions(fs,opts('CPU'))}
-  $('startTxt').textContent='Den som filmas ska veta om det. Allt räknas ut i den här enheten, ingenting sparas eller skickas.';$('cam').disabled=false;
-}catch(e){fail('Modellen gick inte att ladda. Kolla internetanslutningen och ladda om sidan.')}
-// ===== UI END =====
+  // HUD
+  $('#note').textContent = on ? name : '–';
+  $('#note').style.color = on ? '#ff4fa3' : '#f3efff';
+  $('#state').textContent = !pitchH ? 'Visa höger hand till höger' : on ? 'Spelar' : set.drone ? '' : 'Nyp för att spela';
+  $('#vol i').style.width = (sm.vol*100) + '%';
+  $('#flt i').style.width = (openT*100) + '%';
+  $('#vib i').style.width = (sm.vib*100) + '%';
 }
 </script>
 </body>
