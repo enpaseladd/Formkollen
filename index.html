@@ -3,429 +3,414 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Formkollen</title>
+<title>Hållning</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--paper:light-dark(#f2f2f0,#141414);--ink:light-dark(#141414,#ececea);--mute:light-dark(#66665f,#9a9a94);--line:light-dark(#d6d6d2,#2e2e2c);--red:#d4231b}
+:root{color-scheme:light dark;--paper:light-dark(#ffffff,#121314);--ink:light-dark(#17181c,#ececea);--mute:light-dark(#5d6169,#9b9ea5);--line:light-dark(#e3e4e7,#2a2c30);--blue:light-dark(#2747c4,#8ea4ff);--soft:light-dark(#f4f5f7,#1b1c1f)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Archivo,'Helvetica Neue',Arial,sans-serif}
-.wide{font-stretch:125%;font-weight:800;letter-spacing:-.01em}
-.num{font-variant-numeric:tabular-nums}
-button,select,.btn{font:600 15px Archivo,sans-serif;min-height:44px;padding:0 14px;border-radius:4px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
-button:focus-visible,select:focus-visible,.btn:focus-within{outline:2px solid var(--red);outline-offset:2px}
-.go{background:var(--ink);color:var(--paper)}
-.quiet{border-color:transparent;text-decoration:underline;text-underline-offset:3px;padding:0 6px}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 'Public Sans',system-ui,sans-serif}
+.serif{font-family:Literata,Georgia,serif}
+button,.btn{font:600 15px 'Public Sans',sans-serif;min-height:44px;padding:0 14px;border-radius:3px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+button:focus-visible,.btn:focus-within,a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .btn input{position:absolute;opacity:0;width:1px;height:1px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+a{color:var(--blue)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding:18px 24px 14px;border-bottom:2px solid var(--ink);max-width:1440px;margin:auto}
-h1{margin:0;font-size:34px;line-height:1}
-.ctl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:15px}
-.ctl label.sel{display:inline-flex;gap:8px;align-items:center;color:var(--mute)}
-.ctl select{border-color:var(--line)}
+header{max-width:1280px;margin:auto;padding:22px 20px 16px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 20px;border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:36px;line-height:1;font-weight:600}
+header p{margin:0;color:var(--mute);font-size:15px;max-width:52ch}
 </style>
 <header>
-  <h1 class="wide">Formkollen</h1>
-  <div class="ctl">
-    <label class="btn" title="Välj en film du spelat in, till exempel med mobilen på gymmet">Analysera video<input class="vidpick" type="file" accept="video/*"></label>
-    <label class="sel">Övning
-      <select id="ex">
-        <option value="auto">Känn av själv</option>
-        <option value="squat">Knäböj</option>
-        <option value="deadlift">Marklyft</option>
-        <option value="rdl">RDL</option>
-        <option value="bench">Bänkpress</option>
-        <option value="ohp">Axelpress</option>
-        <option value="row">Skivstångsrodd</option>
-        <option value="pullup">Chins</option>
-        <option value="pushup">Armhävningar</option>
-        <option value="curl">Bicepscurl</option>
-      </select>
-    </label>
-    <button id="say" class="quiet" aria-pressed="true">Röst: på</button>
-    <button id="flip" class="quiet" hidden>Byt kamera</button>
-    <button id="fs" class="quiet">Helskärm</button>
-  </div>
+  <h1 class="serif">Hållning</h1>
+  <p>Mäter hur någon står och rör sig, och berättar vad forskningen säger att det kan betyda. <a href="#grund">Vad bygger det på?</a></p>
 </header>
 
 <style>
-main{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px;padding:22px 24px 40px;max-width:1440px;margin:auto}
-@media(max-width:920px){main{grid-template-columns:minmax(0,1fr)}}
-#rig{background:#000;color:#fff;display:flex;flex-direction:column;position:relative}
-#rig:fullscreen{height:100vh}
-#rig.drag::after{content:'Släpp filmen här';position:absolute;inset:0;z-index:9;display:grid;place-items:center;font-size:28px;font-weight:800;background:rgba(0,0,0,.8);outline:3px dashed #fff;outline-offset:-14px}
-.stage{position:relative;aspect-ratio:16/9;max-height:74vh;width:100%;overflow:hidden;display:grid;place-items:center}
-#rig:fullscreen .stage{flex:1;max-height:none;aspect-ratio:auto}
+main{max-width:1280px;margin:auto;padding:20px;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:28px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr);gap:22px}}
+.stage{position:relative;background:#0d0e10;color:#fff;aspect-ratio:4/3;max-height:70vh;width:100%;overflow:hidden;display:grid;place-items:center;border-radius:4px}
+.stage:has(.start:not([hidden])){aspect-ratio:auto;min-height:380px}
 .stage video,.stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .stage canvas{pointer-events:none}
-.stage.mirror video,.stage.mirror canvas{transform:scaleX(-1)}
-.stage:has(.start:not([hidden])){aspect-ratio:auto;min-height:360px}
-.start{position:relative;z-index:3;width:100%;max-width:720px;padding:24px}
-.start h2{margin:0 0 4px;font-size:24px;line-height:1.15}
-.start>p{margin:0 0 18px;color:#c9c9c4}
-.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.way{display:flex;flex-direction:column;gap:6px;align-items:flex-start;text-align:left;padding:18px;border:1px solid #444;border-radius:6px;background:#111;color:#fff;cursor:pointer;font:inherit;min-height:0;position:relative}
-.way:hover,.way:focus-within,.way:focus-visible{border-color:#fff}
-.way b{font-size:19px}
-.way span{color:#b9b9b4;font-size:14px;line-height:1.4}
+.mirror video,.mirror canvas{transform:scaleX(-1)}
+.start{position:relative;z-index:2;max-width:640px;width:100%;padding:24px}
+.start h2{margin:0 0 6px;font-size:26px;font-weight:600}
+.start>p{margin:0 0 18px;color:#c4c7cd;max-width:52ch}
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.way{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;padding:18px;border:1px solid #3a3d44;border-radius:4px;background:#17181b;color:#fff;cursor:pointer;font:inherit;min-height:0}
+.way:hover,.way:focus-visible,.way:focus-within{border-color:#fff}
+.way b{font-size:18px}.way span{color:#b7bac1;font-size:14px;line-height:1.45}
 .way input{position:absolute;opacity:0;width:1px;height:1px}
 .way[disabled]{opacity:.5;cursor:wait}
-.start .err{color:#ff8a80;margin-top:14px}
-.lbl{position:absolute;left:0;top:0;z-index:2;background:rgba(0,0,0,.72);padding:10px 16px 12px;pointer-events:none}
-.lbl b{display:block;font-size:22px;line-height:1.1}
-.lbl span{font-size:14px;color:#c9c9c4}
-.cnt{position:absolute;right:18px;top:8px;z-index:2;font-size:clamp(64px,11vw,150px);line-height:1;pointer-events:none;text-shadow:0 1px 3px rgba(0,0,0,.6)}
-.note{position:absolute;left:0;bottom:0;z-index:2;background:rgba(0,0,0,.72);padding:8px 16px;font-size:15px;pointer-events:none}
-.note:empty{display:none}
-.judge{display:flex;align-items:center;gap:22px;padding:14px 20px;border-top:1px solid #222;flex-wrap:wrap}
-.judge .who{font-size:14px;color:#9a9a94;min-width:120px}
-.judge .who b{display:block;color:#fff;font-size:17px}
-.lights{display:flex;gap:18px}
-.light{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;color:#9a9a94;width:74px;text-align:center}
-.light i{width:42px;height:42px;border-radius:50%;background:#262626;border:2px solid #3a3a3a;transition:background .12s,border-color .12s}
-.light.ok i{background:#fff;border-color:#fff}
-.light.no i{background:var(--red);border-color:var(--red)}
-.light.ok,.light.no{color:#fff}
-.judge .why{flex:1;min-width:200px;font-size:15px;color:#e6e6e2}
+.err{color:#ff9b8f;margin:14px 0 0}
+.lost{position:absolute;left:0;right:0;bottom:0;z-index:2;background:rgba(0,0,0,.7);padding:8px 14px;font-size:14px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.base{color:var(--mute);font-size:14px;margin:8px 0 0}
+.base b{color:var(--ink);font-weight:600}
+.meter{display:inline-block;width:80px;height:4px;background:var(--line);vertical-align:middle;margin-left:6px;position:relative}
+.meter i{position:absolute;left:0;top:0;bottom:0;background:var(--ink)}
+</style>
+<style>
+.now{border-bottom:1px solid var(--line);padding-bottom:18px}
+.label{font-size:13px;color:var(--mute);margin:0 0 4px;font-weight:600}
+#head{font-size:clamp(28px,3.4vw,40px);line-height:1.12;margin:0 0 10px;font-weight:600}
+#may{margin:0 0 10px;font-size:17px;max-width:56ch}
+#ev{margin:0;color:var(--mute);font-size:14px}
+.scale{margin:16px 0 0}
+.scale .ends{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.scale .ends b{color:var(--ink);font-weight:600}
+.track{position:relative;height:22px;margin:4px 0}
+.track::before{content:'';position:absolute;left:0;right:0;top:10px;height:2px;background:var(--line)}
+.track .mid{position:absolute;left:50%;top:4px;width:1px;height:14px;background:var(--mute)}
+.track .dot{position:absolute;top:4px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--ink);transition:left .4s ease}
+#posT .dot{background:var(--blue)}
+.sig{padding:16px 0;border-bottom:1px solid var(--line)}
+.sig ul{list-style:none;margin:8px 0 0;padding:0}
+.sig li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+.sig li:first-child{border-top:0}
+.sig li span{color:var(--mute)}
+.sig li.on{font-weight:600}
+.sig li.on span{color:var(--blue)}
 </style>
 <main>
   <section>
-    <div id="rig">
-      <div class="stage" id="stage">
-        <video id="vid" playsinline muted></video>
-        <canvas id="ov"></canvas>
-        <div class="lbl" id="lbl" hidden><b id="exName">Väntar på första repet</b><span id="exSub">Övningen känns igen av sig själv</span></div>
-        <div class="cnt wide num" id="count" hidden>0</div>
-        <div class="note" id="note"></div>
-        <div class="start" id="start">
-          <h2 class="wide">Hur vill du köra?</h2>
-          <p id="startTxt">Laddar modellen, det tar några sekunder första gången…</p>
-          <div class="ways">
-            <button class="way" id="cam" disabled><b>Live med kameran</b><span>Ställ datorn eller mobilen så att kameran ser dig från sidan, 2–3 meter bort, med hela kroppen i bild.</span></button>
-            <label class="way" id="vidWay"><b>Analysera en film</b><span>Välj en film du har spelat in från sidan. På mobilen hämtas den från kamerarullen, på datorn kan du också dra in filen.</span><input class="vidpick" type="file" accept="video/*"></label>
-          </div>
-          <p class="err" id="err" hidden></p>
+    <div class="stage" id="stage">
+      <video id="vid" playsinline muted></video>
+      <canvas id="ov"></canvas>
+      <div class="lost" id="lost" hidden>Ser ingen person. Hela överkroppen och ansiktet behöver synas.</div>
+      <div class="start" id="start">
+        <h2 class="serif">Fråga först</h2>
+        <p id="startTxt">Den som filmas ska veta om det. Allt räknas ut i den här enheten, ingenting sparas eller skickas. Laddar modellen…</p>
+        <div class="ways">
+          <button class="way" id="cam" disabled><b>Live med kameran</b><span>Rikta kameran mot personen, 2–3 meter bort, så att huvud, armar och helst höfter syns.</span></button>
+          <label class="way"><b>Analysera en film</b><span>Välj en film från kamerarullen eller datorn. Du får en tidslinje över hela filmen.</span><input class="pick" type="file" accept="video/*"></label>
         </div>
-      </div>
-      <div class="judge">
-        <div class="who"><b id="repLbl">Inget rep än</b><span id="repSub">Domarljusen tänds efter varje rep</span></div>
-        <div class="lights">
-          <div class="light" id="L1"><i></i><span id="L1t">Djup</span></div>
-          <div class="light" id="L2"><i></i><span>Teknik</span></div>
-          <div class="light" id="L3"><i></i><span>Kontroll</span></div>
-        </div>
-        <div class="why" id="why"></div>
+        <p class="err" id="err" hidden></p>
       </div>
     </div>
-    <p id="tip" style="color:var(--mute);font-size:15px;max-width:70ch"></p>
-  </section>
+    <div class="tools" id="tools" hidden>
+      <button id="calib">Sätt ny baslinje</button>
+      <button id="flip" hidden>Byt kamera</button>
+      <label class="btn">Annan film<input class="pick" type="file" accept="video/*"></label>
+    </div>
+    <p class="base" id="base" hidden></p>
 
 <style>
-aside h2{margin:0;font-size:22px}
-.rir{border-bottom:2px solid var(--ink);padding-bottom:16px;margin-bottom:18px}
-.rir .big{font-size:64px;line-height:1}
-.rir p{margin:4px 0 0;color:var(--mute);font-size:14px}
-.sethead{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
-.sethead select{min-height:36px;padding:0 8px;border-color:var(--line);font-weight:700}
-.bars{display:flex;align-items:flex-end;gap:4px;height:56px;margin:14px 0 6px}
-.bars i{flex:1;max-width:26px;background:var(--ink)}
-.bars i.slow{background:var(--red)}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th{text-align:left;font-weight:600;color:var(--mute);border-bottom:1px solid var(--line);padding:6px 6px 6px 0}
-td{border-bottom:1px solid var(--line);padding:7px 6px 7px 0;vertical-align:top}
-td.dots{white-space:nowrap}
-.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:3px;border:1.5px solid var(--ink)}
-.dot.no{background:var(--red);border-color:var(--red)}.dot.na{border-color:var(--line);background:var(--line)}
-.empty{color:var(--mute);font-size:15px;padding:12px 0}
-details{border-bottom:1px solid var(--line);padding:10px 0}
-summary{cursor:pointer;font-weight:600;min-height:32px}
-.foot{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px}
-.foot small{color:var(--mute)}
-.help{margin-top:26px;border-top:1px solid var(--line);padding-top:14px;font-size:14px;color:var(--mute)}
-.help p{margin:0 0 10px}
+.trace{margin-top:20px}
+.trace .label{display:flex;justify-content:space-between;gap:10px}
+#tr{width:100%;height:190px;display:block;cursor:default}
+#tr.seek{cursor:pointer}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--mute);margin-top:6px}
+.legend i{display:inline-block;width:14px;height:2px;vertical-align:middle;margin-right:6px;background:var(--ink)}
+.legend i.b{background:var(--blue)}
+#sum{margin-top:18px}
+#sum h3{margin:0 0 8px;font-size:20px;font-weight:600}
+.share{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:6px 10px;align-items:center;font-size:14px}
+.share .bar{display:flex;height:16px}
+.share .bar i{display:block;height:100%}
+.share small{grid-column:2;color:var(--mute);margin-top:-4px}
 </style>
+    <div class="trace" id="trace" hidden>
+      <p class="label"><span>Över tid</span><span id="trHint"></span></p>
+      <canvas id="tr"></canvas>
+      <div class="legend"><span><i></i>Aktivering</span><span><i class="b"></i>Hållning</span><span>Mittlinjen är baslinjen. Strecken under är händelser.</span></div>
+      <div id="sum" hidden></div>
+    </div>
+  </section>
+
   <aside>
-    <div class="rir">
-      <h2>Reps kvar i tanken</h2>
-      <div class="big wide num" id="rir">–</div>
-      <p id="rirTxt">Uppskattas från hur mycket farten uppåt tappar jämfört med setets första rep.</p>
+    <div class="now">
+      <p class="label">Just nu</p>
+      <h2 class="serif" id="head">Väntar på en person</h2>
+      <p id="may">Starta kameran eller välj en film. De första åtta sekunderna blir baslinjen, alltså hur personen står och rör sig när inget särskilt händer.</p>
+      <p id="ev"></p>
+      <div class="scale"><div class="ends"><span>Lugn</span><b>Aktivering</b><span>Uppvarvad</span></div><div class="track" id="actT"><span class="mid"></span><span class="dot" style="left:50%"></span></div></div>
+      <div class="scale"><div class="ends"><span>Sjunken, sluten</span><b>Hållning</b><span>Rak, öppen</span></div><div class="track" id="posT"><span class="mid"></span><span class="dot" style="left:50%"></span></div></div>
     </div>
-    <div id="cur"><p class="empty">Inga reps än. Första repet hamnar här.</p></div>
-    <div id="old"></div>
-    <div class="foot">
-      <button id="newset">Börja nytt set</button>
-      <button id="copy" class="go">Kopiera passet</button>
-      <small>Klistra in i träningschatten så går vi igenom det.</small>
-    </div>
-    <div class="help">
-      <p>Gissade den fel övning? Byt i listan vid setet, så räknas bedömningen om direkt.</p>
-      <p>Räknar den fel? <button id="rec" class="quiet" style="min-height:0;padding:0">Spara en inspelning</button> och skicka filen i chatten. Den innehåller bara kroppspunkterna, ingen video, och gör att jag kan testa mot dina riktiga rörelser.</p>
-      <p>Allt räknas lokalt i webbläsaren. Siffrorna är uppskattningar från en 2D-bild.</p>
+    <div class="sig">
+      <p class="label">Signaler</p>
+      <ul id="sigs"></ul>
     </div>
   </aside>
 </main>
 
+<style>
+.grund{max-width:1280px;margin:auto;padding:8px 20px 60px}
+.grund h2{font-size:28px;font-weight:600;margin:20px 0 6px}
+.grund>p{max-width:68ch;margin:0 0 14px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 36px}
+.src{border-top:1px solid var(--line);padding:14px 0}
+.src h3{margin:0 0 4px;font-size:17px;font-weight:600}
+.src p{margin:0 0 6px;font-size:15px}
+.src a{font-size:14px}
+.rules{background:var(--soft);padding:16px 18px;margin:18px 0 0;max-width:72ch;border-left:3px solid var(--blue)}
+.rules p{margin:0 0 8px}.rules p:last-child{margin:0}
+</style>
+<section class="grund" id="grund">
+  <h2 class="serif">Vad bygger det på?</h2>
+  <p>Appen mäter bara det som syns: fart, hur stor plats kroppen tar, huvudets höjd, axlarna och vad händerna gör. Allt jämförs med personens egen baslinje, eftersom samma hållning kan betyda olika saker hos olika människor. Tolkningarna är formulerade så försiktigt som forskningen kräver.</p>
+  <div class="cols">
+    <div class="src"><h3>Energi syns, känslan syns sämre</h3><p>I rörelser följer upplevd aktivering rörelsens fart och omfång. Om känslan är positiv eller negativ syns mycket svagare. Därför kan appen säga "mycket energi" men inte skilja glädje från ilska.</p><a href="https://doi.org/10.1016/S0010-0277(01)00147-0">Pollick m.fl. 2001, Cognition</a></div>
+    <div class="src"><h3>Hållning och känsla hänger delvis ihop</h3><p>Vissa hållningar hör ihop med vissa känslor, till exempel hopsjunken kropp vid ledsenhet och skam, men mycket förklaras av hur aktiverad personen är.</p><span style="font-size:14px;color:var(--mute)">Wallbott 1998, European Journal of Social Psychology 28(6), s. 879–896</span></div>
+    <div class="src"><h3>Nedstämdhet syns i gången</h3><p>Gång vid ledsenhet och depression är långsammare, med mindre armpendling och mindre upp och ner-rörelse i huvudet.</p><a href="https://mediatum.ub.tum.de/977218">Michalak m.fl. 2009, Psychosomatic Medicine</a></div>
+    <div class="src"><h3>Kroppen säger mer än ansiktet</h3><p>När känslorna är som starkast går det att avgöra om situationen är positiv eller negativ från kroppen, men inte från ansiktet ensamt. Därför tittar appen på kroppen.</p><a href="https://pubmed.ncbi.nlm.nih.gov/23197536/">Aviezer, Trope och Todorov 2012, Science</a></div>
+    <div class="src"><h3>Att röra vid sig själv</h3><p>Hur mycket någon rör vid ansiktet eller kroppen i ett samtal följer ångest i stunden, men människor skiljer sig mycket åt. Därför räknar appen tillfällen jämfört med personens vanliga nivå.</p><a href="https://link.springer.com/article/10.1007/s10919-022-00402-9">Pang m.fl. 2022, Journal of Nonverbal Behavior</a></div>
+    <div class="src"><h3>Sammanhanget avgör</h3><p>Samma uttryck kan betyda olika saker i olika situationer, så en maskin som påstår sig se känslor direkt lovar för mycket. Det är skälet till baslinjen och de försiktiga orden.</p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6640856/">Barrett m.fl. 2019, Psychological Science in the Public Interest</a></div>
+    <div class="src"><h3>Det appen inte påstår</h3><p>Den säger inget om att en viss hållning ändrar hur man mår. Den berömda idén om "power posing" höll inte när den testades i större studier.</p><a href="https://doi.org/10.1177/0956797614553946">Ranehill m.fl. 2015, Psychological Science</a></div>
+    <div class="src"><h3>Översikt</h3><p>Forskningsöversikt om hur kroppsuttryck uppfattas och hur maskiner försöker känna igen dem, inklusive kulturskillnader.</p><a href="https://doi.org/10.1109/T-AFFC.2012.16">Kleinsmith och Bianchi-Berthouze 2013, IEEE Transactions on Affective Computing</a></div>
+  </div>
+  <div class="rules">
+    <p><b>Använd den med kompisar som vet om det, eller på dig själv.</b> Den som filmas ska veta om det och få säga nej.</p>
+    <p><b>Inte på jobbet eller i skolan.</b> EU:s AI-förordning förbjuder AI som läser av människors känslor på arbetsplatser och i utbildning (<a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-5">artikel 5.1 f</a>).</p>
+    <p><b>Inget lämnar enheten.</b> Bilden analyseras i webbläsaren och sparas inte.</p>
+  </div>
+</section>
+
 <script type="module">
 import {PoseLandmarker,FilesetResolver} from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs";
 {
-// ===== ENGINE START =====
-// Räknemotor: en rörelsecykel i en led = ett rep, oavsett övning. Övningen bestäms per set.
-const P={no:0,ls:11,rs:12,le:13,re:14,lw:15,rw:16,lh:23,rh:24,lk:25,rk:26,la:27,ra:28,lf:31,rf:32};
-const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-const mid=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
-const ang=(a,b,c)=>{let d=Math.abs((Math.atan2(a.y-b.y,a.x-b.x)-Math.atan2(c.y-b.y,c.x-b.x))*180/Math.PI);return d>180?360-d:d};
-const median=a=>{const b=[...a].sort((x,y)=>x-y);return b[b.length>>1]};
-const pct=(a,p)=>{const b=[...a].sort((x,y)=>x-y);return b[Math.min(b.length-1,Math.floor(p*b.length))]};
-const LOWER=['knee','thigh','hip'],UPPER=['elbow'];
-const FAMILY={squat:LOWER,deadlift:LOWER,rdl:LOWER,bench:UPPER,ohp:UPPER,row:UPPER,pullup:UPPER,pushup:UPPER,curl:UPPER};
-const PULL={row:1,pullup:1,curl:1};
-
-class Detector{
-  constructor(name,amin){this.name=name;this.amin=amin;this.reset()}
-  reset(){Object.assign(this,{buf:[],x:null,state:'top',T:null,tTop:0,B:0,tB:0,lastT:0,fin:null})}
-  update(raw,t){
-    if(this.lastT&&t-this.lastT>500)this.reset();
-    const dt=this.lastT?(t-this.lastT)/1000:0;this.lastT=t;
-    this.buf.push(raw);if(this.buf.length>5)this.buf.shift();
-    const m=median(this.buf);this.x=this.x==null?m:this.x+.5*(m-this.x);const x=this.x;
-    if(this.T==null){this.T=x;this.tTop=t;return null}
-    if(this.state==='top'){
-      if(this.fin&&x>=this.fin.B+.92*(this.fin.T-this.fin.B)){this.fin.c.tUp=t;this.fin=null}
-      if(x>=this.T-4){this.T=Math.max(this.T,x);this.tTop=t}else this.T-=6*dt;
-      if(x<this.T-this.amin){this.state='down';this.B=x;this.tB=t;this.fin=null}
-      return null}
-    if(x<this.B){this.B=x;this.tB=t}
-    if(t-this.tTop>10000){this.state='top';this.T=x;this.tTop=t;return null}
-    const A=this.T-this.B;
-    if(x<this.B+.7*A)return null;
-    const c={sig:this.name,T:this.T,B:this.B,A,ts:this.tTop,tB:this.tB,te:t,tUp:null};
-    this.state='top';this.T=x;this.tTop=t;
-    if(c.tB-c.ts<200||t-c.tB<150||t-c.ts<600)return null;
-    this.fin={B:c.B,T:c.T,c};
-    return c}
-}
-
-function classify(s){
-  if(s.invFrac>.5)return 'hs';
-  const Rk=Math.max(s.kneeR,s.thighR),Rh=s.hipR,Re=s.elbowR;
-  if(s.torsoMean>60&&s.torsoMean<125&&s.hipMean>140&&Re>30)return s.wrMean<0?'bench':'pushup';
-  if(Re>30&&Re>1.4*Math.max(Rk,Rh*.8)){
-    if(s.syR>.3&&s.syR>1.5*s.wyR)return 'pullup'; // kroppen rör sig, händerna står still
-    if(s.wrMin<-.7)return 'ohp';
-    if(s.torsoMean>25&&s.torsoMean<85)return 'row';
-    return 'curl'}
-  if(Rk>30||Rh>30){
-    if(s.wrMean>.5)return s.kneeMin<138||s.kneeR>.5*s.hipR?'deadlift':'rdl'; // marklyft: tydlig knäböj nere vid golvet
-    return 'squat'}
-  return null
-}
-
-class Engine{
-  constructor(){this.forced=null;this.sets=[];this.onChange=()=>{};this.resetAll()}
-  resetAll(){
-    this.det={knee:new Detector('knee',30),thigh:new Detector('thigh',30),hip:new Detector('hip',30),elbow:new Detector('elbow',35)};
-    Object.assign(this,{hist:[],groups:[],side:null,sideN:0,scales:[],lastCount:0,forceNew:false,lastT:-1,hold:{on:false,start:0,last:0,lines:[]},lost:false})}
-  resetDet(){for(const k in this.det)this.det[k].reset()}
-  get cur(){return this.sets[this.sets.length-1]}
-  effective(g){
-    if(this.forced)return this.forced;
-    const st=this.cur;
-    if(st&&!this.forceNew&&g.te-st.last<25000&&g.te>=st.last&&st.ex!=='hs')return st.ex;
-    return g.cls}
+// ===== READER START =====
+// Mäter observerbara kroppssignaler och jämför dem mot personens egen baslinje.
+// Tolkningen bygger på: aktivering syns i rörelsens fart och omfång (Pollick m.fl. 2001, Wallbott 1998),
+// hopsjunken hållning förknippas med ledsenhet/skam (Wallbott 1998), självberöring med stunds-ångest/stress
+// (Pang m.fl. 2022), långsam gång med lite armpendling med nedstämdhet (Michalak m.fl. 2009).
+const LM={no:0,le7:7,re8:8,ml:9,mr:10,ls:11,rs:12,le:13,re:14,lw:15,rw:16,li:19,ri:20,lh:23,rh:24,la:27,ra:28};
+const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+const md=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
+const medianOf=a=>{const b=[...a].sort((x,y)=>x-y);return b.length?b[b.length>>1]:0};
+// Referensvärden när ingen baslinje finns (neutral stående person, framifrån)
+const REF={E:.09,fid:.015,hull:.95,head:.42,ear:.42,lean:6};
+const EVENTS={
+  face:{name:'Hand vid ansiktet',min:500},
+  cross:{name:'Armarna i kors',min:1000},
+  hips:{name:'Händerna i sidan',min:1000},
+  up:{name:'Armarna uppåt',min:400},
+  shrug:{name:'Uppdragna axlar',min:1200},
+  fidget:{name:'Rastlöshet',min:2000},
+  still:{name:'Helt stilla',min:5000},
+  walk:{name:'Går',min:1500}
+};
+class Reader{
+  constructor(){this.reset()}
+  reset(){Object.assign(this,{sm:{},past:[],win:[],scales:[],base:null,calib:null,ev:{},log:[],trace:[],lastTrace:-1e9,lastT:-1,state:null,cand:null,candN:0,lastRead:-1e9,seen:0})}
+  get b(){return this.base||REF}
+  startCalib(t,auto=false){this.calib={start:t,rows:[],auto}}
   frame(raw,W,H,t){
-    if(t<this.lastT){this.resetAll()}this.lastT=t;
-    const L={};for(const k in P){const q=raw[P[k]];L[k]={x:q.x*W,y:q.y*H,v:q.visibility??1}}
-    if(Math.min(Math.max(L.ls.v,L.rs.v),Math.max(L.lh.v,L.rh.v))<.5){this.lost=true;return {L,s:this.side||'l',lost:true}}
-    this.lost=false;
-    const vs=k=>['s','e','w','h','k','a'].reduce((a,j)=>a+L[k+j].v,0);
-    if(!this.side)this.side=vs('l')>=vs('r')?'l':'r';
-    const o=this.side==='l'?'r':'l';
-    if(vs(o)>vs(this.side)+.6){if(++this.sideN>20){this.side=o;this.sideN=0;this.resetDet()}}else this.sideN=0;
-    const s=this.side,g=j=>L[s+j];
-    const sh=mid(L.ls,L.rs),hp=mid(L.lh,L.rh),tl=Math.hypot(sh.x-hp.x,sh.y-hp.y)||1;
-    this.scales.push([t,tl]);while(this.scales.length&&t-this.scales[0][0]>5000)this.scales.shift();
-    const sc=pct(this.scales.map(x=>x[1]),.8);
-    const torso=Math.atan2(Math.abs(sh.x-hp.x),hp.y-sh.y)*180/Math.PI;
-    const front=Math.abs(L.ls.x-L.rs.x)>.45*Math.abs(sh.y-hp.y||1);
-    const r=(g('k').y-g('h').y)/Math.max(1,g('a').y-g('k').y);
-    const kw=Math.abs(L.lk.x-L.rk.x),aw=Math.abs(L.la.x-L.ra.x);
-    const f={t,torso,front,
-      knee:ang(g('h'),g('k'),g('a')),thigh:90+90*clamp(r,0,1),hip:ang(g('s'),g('h'),g('k')),elbow:ang(g('s'),g('e'),g('w')),
-      wr:(g('w').y-sh.y)/sc,wy:g('w').y/sc,sy:sh.y/sc,nose:g('w').y<L.no.y,inv:torso>125&&g('w').y>sh.y,hx:hp.x/sc,
-      line:ang(g('s'),g('h'),g('a')),deep:g('h').y>=g('k').y-.03*sc,valg:front&&aw>.1*sc?kw/aw:9,
-      drift:Math.abs(g('w').x-(g('a').x+g('f').x)/2)/sc};
-    this.hist.push(f);while(this.hist.length&&t-this.hist[0].t>15000)this.hist.shift();
-    // handstående
-    if(f.inv||this.hold.on){this.holdStep(f,t);if(f.inv){this.resetDet();return {L,s,f}}}
-    const vis=j=>g(j).v>.4;
-    const ok={knee:vis('h')&&vis('k')&&vis('a'),hip:vis('s')&&vis('h')&&vis('k'),elbow:vis('s')&&vis('e')&&vis('w')};ok.thigh=ok.knee;
-    for(const k in this.det)if(ok[k]){const c=this.det[k].update(f[k],t);if(c)this.cycle(c)}
-    return {L,s,f}}
-  stats(a,b){
-    const w=this.hist.filter(f=>f.t>=a&&f.t<=b);if(w.length<5)return null;
-    // robusta värden (10:e/90:e percentilen) så att enstaka felbildrutor inte påverkar
-    const rg=k=>{const v=w.map(f=>f[k]),lo=pct(v,.1),hi=pct(v,.9);return [lo,hi,hi-lo]};
-    const avg=k=>w.reduce((x,f)=>x+f[k],0)/w.length,frac=k=>w.filter(f=>f[k]).length/w.length;
-    const [kneeMin,,kneeR]=rg('knee'),[,,thighR]=rg('thigh'),[hipMin,,hipR]=rg('hip'),[elbowMin,,elbowR]=rg('elbow'),[torsoMin,torsoMax]=rg('torso'),[wrMin]=rg('wr'),[,,hxR]=rg('hx'),[,,wyR]=rg('wy'),[,,syR]=rg('sy'),[lineMin]=rg('line'),[valgMin]=rg('valg'),[,driftMax]=rg('drift');
-    return {wyR,syR,kneeMin,kneeR,thighR,hipMin,hipR,elbowMin,elbowR,torsoMin,torsoMax,torsoMean:avg('torso'),wrMin,wrMean:avg('wr'),hxR,lineMin,valgMin,driftMax,hipMean:avg('hip'),
-      noseFrac:frac('nose'),invFrac:frac('inv'),frontFrac:frac('front'),deep:w.some(f=>f.deep)}}
-  cycle(c){
-    const st=this.stats(c.ts,c.te);if(!st)return;
-    if(st.hxR>.6)return; // går omkring, inte ett rep
-    this.groups=this.groups.filter(g=>c.te-g.te<10000);
-    for(const g of this.groups){
-      const ov=(Math.min(g.te,c.te)-Math.max(g.ts,c.ts))/Math.min(g.te-g.ts,c.te-c.ts);
-      if(ov>=.4){
-        if(g.counted)return;
-        g.ts=Math.min(g.ts,c.ts);g.te=Math.max(g.te,c.te);g.stats=this.stats(g.ts,g.te)||g.stats;g.cls=classify(g.stats);
-        if(FAMILY[this.effective(g)]?.includes(c.sig))this.count(g,c);return}}
-    const g={ts:c.ts,te:c.te,stats:st,cls:classify(st),counted:false};
-    this.groups.push(g);
-    const ex=this.effective(g);
-    if(ex&&FAMILY[ex]&&FAMILY[ex].includes(c.sig))this.count(g,c)}
-  newSet(t,ex){const st={ex,auto:true,user:false,reps:[],last:t};this.sets.push(st);this.forceNew=false;return st}
-  count(g,c){
-    const t=c.te;if(t-this.lastCount<500&&t>=this.lastCount)return;
-    this.lastCount=t;g.counted=true;
-    let st=this.cur;
-    if(this.forceNew||!st||st.ex==='hs'||t-st.last>25000||t<st.last)st=this.newSet(t,this.forced||g.cls);
-    st.reps.push({t,ts:c.ts,tB:c.tB,cyc:c,cls:g.cls,stats:g.stats});st.last=t;
-    this.relabel(st);this.onChange('rep',st)}
-  relabel(st){
-    if(this.forced){st.ex=this.forced;return}
-    if(st.user)return;
-    const n={};for(const r of st.reps)if(r.cls&&r.cls!=='hs')n[r.cls]=(n[r.cls]||0)+1;
-    let best=st.ex,bn=0;for(const k in n)if(n[k]>bn||(n[k]===bn&&k===st.ex)){best=k;bn=n[k]}
-    st.ex=best}
-  holdStep(f,t){
-    const h=this.hold;
-    if(f.inv){if(!h.on){h.on=true;h.start=t;h.lines=[]}h.last=t;h.lines.push(f.line);return}
-    if(t-h.last<=600)return;
-    h.on=false;const sec=(h.last-h.start)/1000;if(sec<=1)return;
-    let st=this.cur;if(!st||st.ex!=='hs'||t-st.last>180000)st=this.newSet(t,'hs');
-    st.reps.push({t:h.last,sec,line:h.lines.reduce((a,b)=>a+b,0)/h.lines.length});st.last=h.last;this.onChange('hold',st)}
+    if(t<this.lastT){const keep=this.base,tr=this.trace.filter(x=>x.t<t),lg=this.log.filter(e=>e.end<t);this.reset();Object.assign(this,{base:keep,trace:tr,log:lg})}
+    const dt=this.lastT<0?0:(t-this.lastT)/1000;this.lastT=t;
+    const P={};for(const k in LM){const q=raw[LM[k]];P[k]={x:q.x*W,y:q.y*H,v:q.visibility??1}}
+    const vis=Math.min(P.ls.v,P.rs.v,P.no.v);
+    if(vis<.5)return {lost:true,P};
+    // utjämnade positioner (tar bort enstaka felbildrutor och skakighet)
+    for(const k in P){const s=this.sm[k],p=P[k];
+      if(!s||dt>.5)this.sm[k]={x:p.x,y:p.y,sx:p.x,sy:p.y};
+      else{s.x+=.5*(p.x-s.x);s.y+=.5*(p.y-s.y);s.sx+=.12*(p.x-s.sx);s.sy+=.12*(p.y-s.sy)}}
+    const S=k=>this.sm[k];
+    const sh=md(S('ls'),S('rs')),hp=md(S('lh'),S('rh')),hipsOk=Math.min(P.lh.v,P.rh.v)>.5;
+    const sw=dist(S('ls'),S('rs')),tl=hipsOk?dist(sh,hp):0;
+    this.scales.push([t,Math.max(sw*1.25,tl)]);while(t-this.scales[0][0]>2000)this.scales.shift();
+    const rawSc=medianOf(this.scales.map(x=>x[1]))||1;
+    // samma person på samma plats: håll skalan från baslinjen så att hopsjunken hållning inte "normaliseras bort"
+    const sc=this.base&&this.base.sc&&Math.abs(rawSc/this.base.sc-1)<.35?this.base.sc:rawSc;
+    // fart: förflyttning över 0,25 s av utjämnade punkter
+    const keys=['no','ls','rs','le','re','lw','rw'];
+    this.past.push({t,p:Object.fromEntries(keys.map(k=>[k,{x:S(k).x,y:S(k).y,v:P[k].v}])),hx:hp.x});
+    while(this.past.length>2&&t-this.past[1].t>=250)this.past.shift();
+    const old=this.past[0],span=(t-old.t)/1000;
+    let E=0,n=0;
+    if(span>.1)for(const k of keys){if(P[k].v<.5)continue;E+=Math.min(6,dist(S(k),old.p[k])/sc/span);n++}
+    E=n?E/n:0;
+    // rastlöshet: snabba små rörelser i händerna (skillnad mellan snabb och långsam utjämning)
+    const fid=['lw','rw'].reduce((a,k)=>a+Math.hypot(S(k).x-S(k).sx,S(k).y-S(k).sy)/sc,0)/2;
+    // öppenhet: hur stor yta överkroppen tar
+    const hullPts=['ls','rs','le','re','lw','rw','no'].map(k=>S(k));if(hipsOk)hullPts.push(S('lh'),S('rh'));
+    const hull=hullArea(hullPts)/(sc*sc);
+    const head=(sh.y-S('no').y)/sc;
+    const ears=[['le7','ls'],['re8','rs']].filter(([e,s])=>P[e].v>.5).map(([e,s])=>(S(s).y-S(e).y)/sc);
+    const ear=ears.length?ears.reduce((a,b)=>a+b,0)/ears.length:null;
+    const lean=hipsOk?Math.abs(Math.atan2(sh.x-hp.x,hp.y-sh.y))*180/Math.PI:null;
+    // gester
+    const hand=k=>P[k].v>.4;
+    const face=['no','ml','mr'];
+    const near=(h)=>Math.min(...face.map(f=>dist(S(h),S(f))))/sc;
+    const touch=(hand('lw')&&Math.min(near('lw'),near('li'))<.28)||(hand('rw')&&Math.min(near('rw'),near('ri'))<.28);
+    const inFront=k=>S(k).y>sh.y&&(!hipsOk||S(k).y<hp.y+.1*sc);
+    const cross=hand('lw')&&hand('rw')&&dist(S('lw'),S('re'))<.5*sw&&dist(S('rw'),S('le'))<.5*sw&&inFront('lw')&&inFront('rw');
+    const akimbo=hipsOk&&hand('lw')&&hand('rw')&&dist(S('lw'),S('lh'))<.35*sc&&dist(S('rw'),S('rh'))<.35*sc&&Math.abs(S('le').x-S('re').x)>1.25*sw;
+    const up=hand('lw')&&hand('rw')&&S('lw').y<S('no').y-.15*sc&&S('rw').y<S('no').y-.15*sc;
+    const trunk=hipsOk?(hp.y-sh.y)/sc:null;
+    const f={t,sc:rawSc,E,fid,hull,head,ear,lean,trunk,touch,cross,akimbo,up,hx:hp.x/sc,wx:(S('lw').x-hp.x)/sc,vis};
+    this.win.push(f);while(t-this.win[0].t>2500)this.win.shift();
+    this.seen+=dt;
+    if(!this.base&&!this.calib)this.startCalib(t,true);
+    if(this.calib){this.calib.rows.push(f);if(t-this.calib.start>=8000)this.finishCalib()}
+    const A=this.aggregate();
+    this.events(f,A,t);
+    const reading=this.read(A,t);
+    if(t-this.lastTrace>=200){this.lastTrace=t;this.trace.push({t,act:A.act,pos:A.pos});if(this.trace.length>20000)this.trace.shift()}
+    return {P,S:this.sm,f,A,reading,sc}}
+  aggregate(){
+    const w=this.win,m=k=>medianOf(w.filter(x=>x[k]!=null).map(x=>x[k]));
+    const E=w.reduce((a,x)=>a+x.E,0)/w.length,fid=m('fid'),hull=m('hull'),head=m('head'),ear=w.some(x=>x.ear!=null)?m('ear'):null,trunk=w.some(x=>x.trunk!=null)?m('trunk'):null,lean=w.some(x=>x.lean!=null)?m('lean'):null;
+    const b=this.b;
+    const act=cl(Math.log2((E+.04)/(b.E+.04)),-2,2);
+    const zHead=cl((head-b.head)/.12,-2,2),zHull=cl(Math.log2(hull/b.hull)*1.5,-2,2),zLean=lean!=null&&b.lean!=null?cl(-(lean-b.lean)/12,-2,0):0;
+    const pos=cl((zHead*1.2+zHull+zLean)/2.6,-2,2);
+    const tense=ear!=null&&b.ear?(ear-b.ear)/b.ear:0;
+    // axlarna åker upp mot öronen OCH bort från höfterna (annars är det huvudet som sjunker)
+    const rise=trunk!=null&&b.trunk!=null?trunk-b.trunk:null;
+    const shrug=rise!=null?tense<-.17&&rise>.04:tense<-.3;
+    const fidR=fid/(b.fid||REF.fid);
+    // gång: höften flyttar sig i sidled
+    const hxs=w.map(x=>x.hx),span=(w[w.length-1].t-w[0].t)/1000||1;
+    const walkV=Math.abs(hxs[hxs.length-1]-hxs[0])/span;
+    const swing=Math.max(...w.map(x=>x.wx))-Math.min(...w.map(x=>x.wx));
+    return {E,fid,hull,head,ear,lean,shrug,act,pos,tense,fidR,walk:walkV>.45,walkV,swing}}
+  finishCalib(){
+    const r=this.calib.rows,m=k=>{const v=r.filter(x=>x[k]!=null).map(x=>x[k]);return v.length?medianOf(v):null};
+    const auto=this.calib.auto;
+    this.base={auto,sc:m('sc'),E:Math.max(.05,r.reduce((a,x)=>a+x.E,0)/r.length),fid:Math.max(.01,m('fid')),hull:m('hull'),head:m('head'),ear:m('ear'),lean:m('lean'),trunk:m('trunk')};
+    this.calib=null;this.onCalib&&this.onCalib(this.base)}
+  events(f,A,t){
+    const on={face:f.touch,cross:f.cross,hips:f.akimbo,up:f.up,shrug:A.shrug,fidget:A.fidR>2.2&&A.act<1.2&&!A.walk,still:A.E<Math.max(.06,this.b.E*.35),walk:A.walk};
+    for(const k in on){
+      const e=this.ev[k]||(this.ev[k]={since:null,active:null,offSince:null});
+      if(on[k]){e.offSince=null;if(e.since==null)e.since=t;
+        if(!e.active&&t-e.since>=EVENTS[k].min){e.active={type:k,start:e.since,end:t};this.log.push(e.active);this.onEvent&&this.onEvent(e.active)}
+        if(e.active)e.active.end=t}
+      else{if(e.offSince==null)e.offSince=t;if(t-e.offSince>400){e.since=null;e.active=null}}}
+  }
+  active(k){return !!(this.ev[k]&&this.ev[k].active)}
+  // Tolkning: ändras först när ett nytt läge har hållit i sig en stund (ingen fladdrande text)
+  read(A,t){
+    if(t-this.lastRead<1000)return this.state;this.lastRead=t;
+    const lvl=v=>v>.8?2:v<-.8?0:1;
+    const now=t,recent=k=>this.log.filter(e=>e.type===k&&now-e.end<20000).length;
+    const key=[this.active('still')?0:lvl(A.act),lvl(A.pos),(recent('face')>=2||this.active('fidget')||this.active('shrug'))?1:0,A.walk?1:0].join('');
+    if(key===this.cand)this.candN++;else{this.cand=key;this.candN=1}
+    if(!this.state||this.candN>=2){const nx=describe(A,key,this);if(this.state&&nx.head!==this.state.head)this.changes=(this.changes||0)+1;this.state=nx}
+    return this.state}
 }
-// Härledda värden per rep (räknas om vid varje rendering, så att rättad övning slår igenom direkt)
-function timing(ex,r){const d=(r.tB-r.ts)/1000,u=((r.cyc.tUp||r.cyc.te)-r.tB)/1000;return PULL[ex]?{con:d,ecc:u}:{con:u,ecc:d}}
-// ===== ENGINE END =====
+function hullArea(pts){
+  const p=[...pts].sort((a,b)=>a.x-b.x||a.y-b.y);if(p.length<3)return 0;
+  const cr=(o,a,b)=>(a.x-o.x)*(b.y-o.y)-(a.y-o.y)*(b.x-o.x);
+  const lo=[],up=[];for(const q of p){while(lo.length>=2&&cr(lo[lo.length-2],lo[lo.length-1],q)<=0)lo.pop();lo.push(q)}
+  for(const q of p.reverse()){while(up.length>=2&&cr(up[up.length-2],up[up.length-1],q)<=0)up.pop();up.push(q)}
+  const h=lo.slice(0,-1).concat(up.slice(0,-1));let a=0;for(let i=0;i<h.length;i++){const j=(i+1)%h.length;a+=h[i].x*h[j].y-h[j].x*h[i].y}return Math.abs(a)/2}
+// Text till människor. Varje läsning säger vad den bygger på och hur säker den är.
+function describe(A,key,R){
+  const [a,p,tension,walk]=key.split('').map(Number);
+  const ev=[];
+  if(a===2)ev.push('mycket rörelse');else if(a===0)ev.push('lite rörelse');
+  if(p===0)ev.push('hopsjunken eller sluten hållning');else if(p===2)ev.push('rak och öppen hållning');
+  if(R.active('shrug'))ev.push('uppdragna axlar');
+  if(R.active('fidget'))ev.push('små snabba handrörelser');
+  const touches=R.log.filter(e=>e.type==='face'&&R.lastT-e.end<20000).length;
+  if(touches>=2)ev.push(`rört vid ansiktet ${touches} gånger`);
+  let head,may,strength;
+  if(walk&&a===0&&p===0){head='Tung gång.';may='Långsam gång med hängande huvud förknippas med nedstämdhet, men kan lika gärna vara trötthet.';strength='visst stöd'}
+  else if(walk&&a===2){head='Rask gång.';may='Snabb gång med mycket armpendling ses både vid glädje och ilska. Kroppen säger mer om energin än om känslan.';strength='visst stöd'}
+  else if(a===2&&p===2){head='Uppspelt och utåtriktad.';may='Hög aktivering med öppen hållning passar med entusiasm eller glädje, men ilska ser ofta likadan ut i kroppen.';strength='stöd för energin, svagt för vilken känsla'}
+  else if(a===2&&p===0){head='Uppvarvad men sluten.';may='Mycket rörelse i en hopdragen hållning kan vara oro eller obehag.';strength='svagt stöd'}
+  else if(a===2){head='Mycket energi.';may='Personen är aktiverad. Om det är glädje, iver eller irritation går inte att avgöra från kroppen ensam.';strength='stöd för energin'}
+  else if(a===0&&p===0){head='Låg energi, sjunken hållning.';may='Mönstret förknippas med ledsenhet eller nedstämdhet, men trötthet och avslappning ser likadant ut.';strength='visst stöd'}
+  else if(a===0&&p===2){head='Lugn och samlad.';may='Lite rörelse med rak hållning tyder på ett lugnt, avvaktande läge.';strength='visst stöd'}
+  else if(a===0){head='Lugn.';may='Lite rörelse. Kan vara avslappning, koncentration eller trötthet.';strength='stöd för energin'}
+  else if(p===0){head='Något hopsjunken.';may='Hållningen är lägre än baslinjen. Ensamt säger det lite, men tillsammans med låg energi kan det vara nedstämdhet.';strength='svagt stöd'}
+  else if(p===2){head='Rak och öppen.';may='Mer utrymme och högre huvud än baslinjen. Ses ofta när någon känner sig säker eller stolt.';strength='svagt stöd'}
+  else{head='Neutralt läge.';may='Inget som sticker ut jämfört med baslinjen.';strength=''}
+  if(tension&&head!=='Neutralt läge.')may+=' Tecknen på spänning (självberöring, rastlöshet eller uppdragna axlar) hänger i studier ihop med stress eller oro i stunden.';
+  else if(tension){head='Neutralt, men lite spänd?';may='Energi och hållning är som vanligt, men självberöring, rastlöshet eller uppdragna axlar hänger i studier ihop med stress eller oro i stunden.';strength='svagt stöd'}
+  return {head,may,ev,strength,key}
+}
+// ===== READER END =====
 
 
 // ===== UI START =====
 const WASM="https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm";
 const MODEL="https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task";
 const $=id=>document.getElementById(id);
-const video=$('vid'),canvas=$('ov'),ctx=canvas.getContext('2d'),stage=$('stage');
-const BONES=[[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24],[23,25],[25,27],[24,26],[26,28],[27,29],[28,30],[27,31],[28,32],[29,31],[30,32]];
-const f1=x=>x.toFixed(1).replace('.',',');
-const J=(ok,txt)=>({ok,txt});
-const cap=t=>t.replace(/^./,c=>c.toUpperCase());
+const video=$('vid'),canvas=$('ov'),ctx=canvas.getContext('2d'),stage=$('stage'),tr=$('tr'),tctx=tr.getContext('2d');
+const BONES=[[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24],[23,25],[25,27],[24,26],[26,28],[15,19],[16,20]];
+const R=new Reader();
+let lmk,mode=null,running=false,lastTs=-1,lastVT=-1,facing='user',wake=null,lastUI=0;
+const fmt=ms=>{const s=Math.max(0,Math.round(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const css=n=>getComputedStyle(document.body).getPropertyValue(n).trim();
 
-const EX={
-  squat:{name:'Knäböj',rom:'Djup',tri:['h','k','a'],trail:'h',tip:'Från sidan bedöms djup och tempo. Ställ kameran rakt framifrån om du vill att tekniklampan ska titta på knäna.',
-    judge:s=>({rom:s.deep?J(1,'under parallell'):J(0,'höften stannade ovanför knät'),form:s.frontFrac>.6?(s.valgMin<.85?J(0,'knäna föll inåt'):J(1,'knäna följde tårna')):null})},
-  deadlift:{name:'Marklyft',rom:'Rörelse',tri:['s','h','k'],trail:'w',tip:'Från sidan med stången i bild. Den streckade linjen är stångbanan och den ska gå så lodrätt som möjligt.',
-    judge:s=>({rom:null,form:s.driftMax>.35?J(0,'stången gled ut från benen'):J(1,'stången nära kroppen')})},
-  rdl:{name:'RDL',rom:'Rörelse',tri:['s','h','k'],trail:'w',tip:'Från sidan. Tekniklampan tittar på att knäna inte böjs för mycket och att stången hålls nära.',
-    judge:s=>({rom:s.hipMin<105?J(1,'djup höftfällning'):J(0,'kort rörelse'),form:s.kneeMin<130?J(0,'mycket knäböj, skjut höften bakåt i stället'):s.driftMax>.35?J(0,'stången gled ut'):J(1,'höftfällning med stången nära')})},
-  bench:{name:'Bänkpress',rom:'Rörelse',tri:['s','e','w'],trail:'w',tip:'Kameran från sidan i bänkhöjd. Farttappet ger en bra fingervisning om hur många reps du har kvar.',
-    judge:s=>({rom:s.elbowMin<80?J(1,'stången hela vägen ner'):J(0,'stången vände högt'),form:null})},
-  ohp:{name:'Axelpress',rom:'Rörelse',tri:['s','e','w'],trail:'w',tip:'Från sidan. Tekniklampan tittar på om du lutar dig bakåt.',
-    judge:s=>({rom:null,form:s.torsoMax>15?J(0,'du lutade dig bakåt'):J(1,'stabil bål')})},
-  row:{name:'Skivstångsrodd',rom:'Rörelse',tri:['s','e','w'],trail:'w',tip:'Från sidan. Lamporna tittar på att du drar hela vägen och att överkroppen står still.',
-    judge:s=>({rom:s.elbowMin<80?J(1,'drog hela vägen'):J(0,'dra armbågarna längre bak'),form:s.torsoMax-s.torsoMin>15?J(0,'överkroppen gungade'):J(1,'stilla överkropp')})},
-  pullup:{name:'Chins',rom:'Rörelse',tri:['s','e','w'],trail:'no',tip:'Framifrån eller från sidan, med händerna och stången i bild.',
-    judge:s=>({rom:s.noseFrac<.97?J(1,'hakan över stången'):J(0,'inte hela vägen upp'),form:null})},
-  pushup:{name:'Armhävningar',rom:'Djup',tri:['s','e','w'],trail:'no',tip:'Kameran från sidan i golvhöjd.',
-    judge:s=>({rom:s.elbowMin<90?J(1,'bra djup'):J(0,'gå djupare'),form:s.lineMin<155?J(0,'höften sjönk eller stack upp'):J(1,'rak kropp')})},
-  curl:{name:'Bicepscurl',rom:'Rörelse',tri:['s','e','w'],trail:'w',tip:'Från sidan.',
-    judge:s=>({rom:s.elbowMin<60?J(1,'hela vägen upp'):J(0,'curla hela vägen'),form:s.torsoMax-s.torsoMin>12?J(0,'du gungade med kroppen'):J(1,'strikt')})},
-  hs:{name:'Handstående',rom:'Linje',tri:['s','h','a'],trail:'a',tip:'Från sidan med hela kroppen i bild. Tiden startar när du är uppe och stannar när du kommer ner.'}
-};
-const AUTO_TIP='Gör ett par reps så känner den igen övningen. Kör flera övningar efter varandra, en vila på en halv minut börjar ett nytt set.';
-const NAMES=Object.keys(EX).filter(k=>k!=='hs');
+// signallistan
+const SIG=['face','cross','hips','up','shrug','fidget','still','walk'];
+$('sigs').innerHTML=SIG.map(k=>`<li id="s-${k}">${EVENTS[k].name}<span>0</span></li>`).join('');
+function renderSigs(){
+  for(const k of SIG){const n=R.log.filter(e=>e.type===k).length,li=$('s-'+k),on=R.active(k);
+    li.className=on?'on':'';li.lastChild.textContent=on?'nu':n?(n===1?'1 gång':n+' gånger'):'–'}}
 
-function derive(st){
-  const e=EX[st.ex];if(!e||e.hold)return st.reps;
-  let first=null;
-  return st.reps.map((r,i)=>{const tm=timing(st.ex,r);if(first==null)first=tm.con;
-    const j=e.judge(r.stats);const ctrl=tm.ecc>=.9?J(1,`kontrollerad ner (${f1(tm.ecc)} s)`):J(0,`snabb nedfas (${f1(tm.ecc)} s)`);
-    return {n:i+1,...tm,loss:tm.con/first,j,ctrl}})
+function renderNow(o){
+  const r=o.reading,A=o.A;
+  if(r){$('head').textContent=r.head;$('may').textContent=r.may;
+    $('ev').textContent=(r.ev.length?'Bygger på: '+r.ev.join(', ')+'. ':'')+(r.strength?'Stöd i forskningen: '+r.strength+'.':'')+(R.base&&!R.calib?'':' Baslinjen sätts fortfarande.')}
+  const put=(id,v)=>$(id).querySelector('.dot').style.left=(50+v/2*46)+'%';
+  put('actT',R.active('still')?-1.6:A.act);put('posT',A.pos);
+}
+function renderBase(t){
+  const b=$('base');b.hidden=false;
+  if(R.calib){const p=Math.min(1,(t-R.calib.start)/8000);b.innerHTML=`<b>Sätter baslinjen</b> – be personen stå eller sitta som vanligt. <span class="meter"><i style="width:${p*100}%"></i></span>`}
+  else if(R.base)b.innerHTML=`<b>Baslinje satt</b>${R.base.auto?' automatiskt från de första sekunderna':''}. Allt jämförs med den. Byter ni plats eller person, sätt en ny.`;
 }
 
-const eng=new Engine();
-let lmk,mode=null,running=false,lastTs=-1,lastVT=-1,trail=[],voice=true,rec=[],lastExShown=null,facing='user',wake=null;
-async function keepAwake(){try{if(navigator.wakeLock&&!wake){wake=await navigator.wakeLock.request('screen');wake.addEventListener('release',()=>wake=null)}}catch(e){}}
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&mode==='cam')keepAwake()});
-function unlockVoice(){try{if(window.speechSynthesis){const u=new SpeechSynthesisUtterance('');speechSynthesis.speak(u)}}catch(e){}}
-
-function speak(t){if(!voice||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='sv-SE';speechSynthesis.speak(u)}catch(e){}}
-let noteT;function note(t){$('note').textContent=t;clearTimeout(noteT);if(t)noteT=setTimeout(()=>$('note').textContent='',4000)}
-function lights(j,ctrl){const set=(id,v)=>{$(id).className='light'+(v==null?'':v.ok?' ok':' no')};set('L1',j?j.rom:null);set('L2',j?j.form:null);set('L3',ctrl||null)}
-const rirOf=l=>l<1.12?'3+':l<1.3?'2–3':l<1.5?'1–2':'0–1';
-function showEx(ex){
-  if(ex===lastExShown)return;lastExShown=ex;const e=EX[ex];
-  $('exName').textContent=e?e.name:'Väntar på första repet';
-  $('exSub').textContent=e?(eng.forced?'Vald av dig':'Igenkänd automatiskt, fel? Ändra till höger'):'Övningen känns igen av sig själv';
-  $('L1t').textContent=e?e.rom:'Djup';$('tip').textContent=e?e.tip:AUTO_TIP}
-
-eng.onChange=(kind,st)=>{
-  showEx(st.ex);
-  if(kind==='rep'){
-    const d=derive(st),r=d[d.length-1];
-    $('count').textContent=st.reps.length;lights(r.j,r.ctrl);
-    const parts=[r.j.rom,r.j.form,r.ctrl].filter(Boolean),bad=parts.filter(x=>!x.ok);
-    $('repLbl').textContent=`Rep ${r.n}`;$('repSub').textContent=`upp ${f1(r.con)} s`;
-    $('why').textContent=cap((bad.length?bad:parts).map(x=>x.txt).join(', '))+'.';
-    speak(String(st.reps.length))}
-  else{const r=st.reps[st.reps.length-1],good=r.line>165;
-    lights({rom:J(good,''),form:null},null);$('repLbl').textContent=`Försök ${st.reps.length}`;$('repSub').textContent=f1(r.sec)+' sekunder';
-    $('why').textContent=good?'Rak linje.':r.line>150?'Lätt bananform, spänn rumpa och mage.':'Tydlig böj i höften.';speak(Math.round(r.sec)+' sekunder')}
-  render()};
-
-const dot=x=>`<span class="dot ${x==null?'na':x.ok?'':'no'}"></span>`;
-const picker=(i,ex)=>`<select data-set="${i}" aria-label="Rätta övningen för set ${i+1}">${NAMES.map(k=>`<option value="${k}"${k===ex?' selected':''}>${EX[k].name}</option>`).join('')}</select>`;
-function setHTML(st,i){
-  if(st.ex==='hs'){const best=Math.max(...st.reps.map(r=>r.sec));
-    return {head:`Handstående, ${st.reps.length} försök, bäst ${f1(best)} s`,pick:'',
-      body:`<table><thead><tr><th>#</th><th>Tid</th><th>Linje</th></tr></thead><tbody>${st.reps.map((r,k)=>`<tr><td>${k+1}</td><td class="num">${f1(r.sec)} s</td><td class="num">${Math.round(r.line)}°</td></tr>`).join('')}</tbody></table>`}}
-  const d=derive(st);
-  const bars=d.map(r=>`<i class="${r.loss>=1.3?'slow':''}" style="height:${Math.max(.15,Math.min(1.1,1/r.loss))/1.1*100}%"></i>`).join('');
-  return {head:`${st.reps.length} reps`,pick:picker(i,st.ex),
-    body:`<div class="bars" aria-label="Fart uppåt per rep">${bars}</div>
-    <table><thead><tr><th>#</th><th>Upp</th><th>Ner</th><th>Ljus</th></tr></thead><tbody>${d.map(r=>
-      `<tr><td>${r.n}</td><td class="num">${f1(r.con)} s</td><td class="num">${f1(r.ecc)} s</td><td class="dots">${dot(r.j.rom)}${dot(r.j.form)}${dot(r.ctrl)}</td></tr>`).join('')}</tbody></table>`}
+// tidslinjen: aktivering (bläck) och hållning (blått) mot baslinjen, händelser som streck under
+function drawTrace(){
+  const dpr=window.devicePixelRatio||1,W=tr.clientWidth,H=tr.clientHeight;
+  if(tr.width!==W*dpr){tr.width=W*dpr;tr.height=H*dpr}
+  tctx.setTransform(dpr,0,0,dpr,0,0);tctx.clearRect(0,0,W,H);
+  const ink=css('--ink')||'#17181c',blue=css('--blue')||'#2747c4',line=css('--line')||'#e3e4e7',mute=css('--mute')||'#5d6169';
+  const pts=R.trace;if(!pts.length)return;
+  const now=mode==='file'?Math.max(video.duration*1000||0,pts[pts.length-1].t):pts[pts.length-1].t;
+  const t0=mode==='file'?0:Math.max(0,now-90000),span=Math.max(10000,now-t0);
+  const top=8,ph=110,evTop=ph+top+14,x=t=>(t-t0)/span*(W-2)+1,y=v=>top+ph/2-v/2*(ph/2);
+  tctx.strokeStyle=line;tctx.lineWidth=1;tctx.beginPath();tctx.moveTo(0,y(0));tctx.lineTo(W,y(0));tctx.stroke();
+  const plot=(k,c)=>{tctx.strokeStyle=c;tctx.lineWidth=2;tctx.beginPath();let st=false;for(const p of pts){if(p.t<t0)continue;const X=x(p.t),Y=y(p[k]);st?tctx.lineTo(X,Y):(tctx.moveTo(X,Y),st=true)}tctx.stroke()};
+  plot('act',ink);plot('pos',blue);
+  const rows=['face','cross','fidget','shrug','up','hips','walk'];
+  tctx.font='11px "Public Sans",sans-serif';tctx.textBaseline='middle';
+  const used=rows.filter(k=>R.log.some(e=>e.type===k));
+  used.forEach((k,i)=>{const yy=evTop+i*12;tctx.fillStyle=mute;
+    for(const e of R.log)if(e.type===k&&e.end>=t0){tctx.fillStyle=ink;tctx.fillRect(x(e.start),yy-3,Math.max(2,x(e.end)-x(e.start)),6)}});
+  if(used.length){tctx.fillStyle=mute;tctx.textAlign='right';used.forEach((k,i)=>tctx.fillText(EVENTS[k].name,W-2,evTop+i*12));tctx.textAlign='left'}
+  if(mode==='file'){tctx.strokeStyle=blue;tctx.lineWidth=1;const cx=x(video.currentTime*1000);tctx.beginPath();tctx.moveTo(cx,0);tctx.lineTo(cx,H);tctx.stroke()}
+  $('trHint').textContent=mode==='file'?'Tryck i grafen för att hoppa i filmen':'Senaste 90 sekunderna';
 }
-function render(){
-  const S=eng.sets;
-  if(!S.length){$('cur').innerHTML='<p class="empty">Inga reps än. Första repet hamnar här.</p>';$('old').innerHTML='';$('rir').textContent='–';return}
-  const i=S.length-1,last=S[i],h=setHTML(last,i);
-  $('cur').innerHTML=`<div class="sethead"><h2>Set ${i+1}:</h2>${h.pick||''}<span>${h.head}</span></div>${h.body}`;
-  $('old').innerHTML=S.slice(0,-1).map((st,k)=>{const x=setHTML(st,k);return `<details><summary>Set ${k+1}: ${EX[st.ex].name}, ${x.head}</summary>${x.pick?`<p class="sethead">Rätta övning: ${x.pick}</p>`:''}${x.body}</details>`}).reverse().join('');
-  if(last.ex==='hs'){$('rir').textContent='–';$('rirTxt').textContent='Gäller bara reps, inte handstående.';return}
-  const d=derive(last),r=d[d.length-1];
-  $('rir').textContent=d.length>1?rirOf(r.loss):'–';
-  $('rirTxt').textContent=d.length>1?`Senaste repet gick ${Math.max(0,Math.round((r.loss-1)*100))} % långsammare upp än det första.`:'Behöver minst två reps för att jämföra farten.'
+function summary(){
+  const pts=R.trace.filter(p=>!R.base||p.t>0);if(pts.length<20)return;
+  const share=(k)=>{let lo=0,mid=0,hi=0;for(const p of pts){p[k]<-.8?lo++:p[k]>.8?hi++:mid++}const n=pts.length;return [lo/n,mid/n,hi/n]};
+  const a=share('act'),p=share('pos'),ink=css('--ink'),blue=css('--blue'),line=css('--line');
+  const bar=(s,c)=>`<div class="bar"><i style="width:${s[0]*100}%;background:${c};opacity:.35"></i><i style="width:${s[1]*100}%;background:${line}"></i><i style="width:${s[2]*100}%;background:${c}"></i></div>`;
+  const pc=v=>Math.round(v*100)+' %';
+  const cnt=SIG.filter(k=>k!=='still').map(k=>[k,R.log.filter(e=>e.type===k).length]).filter(x=>x[1]);
+  $('sum').hidden=false;
+  $('sum').innerHTML=`<h3 class="serif">Hela filmen</h3><div class="share">
+    <span>Aktivering</span>${bar(a,ink)}<small>lugn ${pc(a[0])}, som baslinjen ${pc(a[1])}, uppvarvad ${pc(a[2])}</small>
+    <span>Hållning</span>${bar(p,blue)}<small>sjunken ${pc(p[0])}, som baslinjen ${pc(p[1])}, rak och öppen ${pc(p[2])}</small></div>
+    <p style="font-size:15px;margin:12px 0 0">${cnt.length?cnt.map(([k,n])=>`${EVENTS[k].name}: ${n} ${n===1?'gång':'gånger'}`).join(' · '):'Inga särskilda signaler under filmen.'}</p>`
 }
-document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.set!=null){const st=eng.sets[+t.dataset.set];st.ex=t.value;st.user=true;lastExShown=null;if(st===eng.cur)showEx(st.ex);render()}});
+tr.addEventListener('click',e=>{if(mode!=='file'||!video.duration)return;const r=tr.getBoundingClientRect();video.currentTime=Math.max(0,(e.clientX-r.left)/r.width*video.duration);if(video.paused)video.play().catch(()=>{})});
 
-function draw(raw,s){
+function drawPose(o,raw){
   const W=canvas.width,H=canvas.height,u=W/640;ctx.clearRect(0,0,W,H);
   const p=i=>({x:raw[i].x*W,y:raw[i].y*H,v:raw[i].visibility??1});
-  ctx.lineCap='round';ctx.lineJoin='round';
-  if(trail.length>1){ctx.strokeStyle='rgba(255,255,255,.85)';ctx.lineWidth=2*u;ctx.setLineDash([2*u,5*u]);ctx.beginPath();ctx.moveTo(trail[0].x,trail[0].y);for(const q of trail)ctx.lineTo(q.x,q.y);ctx.stroke();ctx.setLineDash([])}
-  ctx.lineWidth=2*u;ctx.strokeStyle='rgba(255,255,255,.45)';
+  ctx.lineCap='round';ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=1.6*u;
   for(const [a,b] of BONES){const A=p(a),B=p(b);if(A.v<.4||B.v<.4)continue;ctx.beginPath();ctx.moveTo(A.x,A.y);ctx.lineTo(B.x,B.y);ctx.stroke()}
-  const st=eng.cur,e=st&&EX[st.ex];if(!e)return;
-  const [A,B,Cc]=e.tri.map(j=>p(P[s+j]));
-  ctx.strokeStyle='#fff';ctx.lineWidth=4*u;ctx.beginPath();ctx.moveTo(A.x,A.y);ctx.lineTo(B.x,B.y);ctx.lineTo(Cc.x,Cc.y);ctx.stroke();
-  const d0=Math.atan2(A.y-B.y,A.x-B.x);let d=Math.atan2(Cc.y-B.y,Cc.x-B.x)-d0;d=(d+3*Math.PI)%(2*Math.PI)-Math.PI;
-  ctx.lineWidth=1.5*u;ctx.beginPath();ctx.arc(B.x,B.y,34*u,d0,d0+d,d<0);ctx.stroke();
-  ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(B.x,B.y,5*u,0,7);ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,.8)';for(const i of [0,11,12,13,14,15,16,23,24]){const A=p(i);if(A.v<.4)continue;ctx.beginPath();ctx.arc(A.x,A.y,2.6*u,0,7);ctx.fill()}
+  // markera kroppsdelen bakom en aktiv signal
+  const ring=(i,r)=>{const A=p(i);if(A.v<.4)return;ctx.strokeStyle='#8ea4ff';ctx.lineWidth=2.2*u;ctx.beginPath();ctx.arc(A.x,A.y,r*u,0,7);ctx.stroke()};
+  if(R.active('face')||R.active('cross')||R.active('hips')||R.active('fidget')||R.active('up')){ring(15,14);ring(16,14)}
+  if(R.active('shrug')){ring(11,12);ring(12,12)}
 }
 
 const clock=()=>mode==='file'?video.currentTime*1000:performance.now();
@@ -433,81 +418,54 @@ function loop(){
   if(!running)return;
   if(video.readyState>=2&&!video.paused&&video.currentTime!==lastVT){
     lastVT=video.currentTime;let ts=performance.now();if(ts<=lastTs)ts=lastTs+1;lastTs=ts;
-    const r=lmk.detectForVideo(video,ts),lm=r.landmarks&&r.landmarks[0];
-    if(lm){
-      const t=clock();
-      if(rec.length<9000)rec.push([Math.round(t),...Object.values(P).flatMap(i=>[+lm[i].x.toFixed(4),+lm[i].y.toFixed(4),+(lm[i].visibility??1).toFixed(2)])]);
-      const o=eng.frame(lm,canvas.width,canvas.height,t);
-      if(o.lost)note('Jag ser inte hela kroppen. Backa ett steg eller vinkla kameran.');
-      const st=eng.cur;
-      if(eng.hold.on){showEx('hs');$('count').textContent=f1((t-eng.hold.start)/1000)}
-      else if(st&&t-st.last>25000&&st.ex!=='hs'&&$('count').textContent!=='0'){$('count').textContent='0'}
-      const e=st&&EX[st.ex];
-      if(e&&o.L){const tp=e.trail==='no'?o.L.no:o.L[o.s+e.trail];if(tp&&tp.v>.4){trail.push({x:tp.x,y:tp.y,t});while(trail.length&&t-trail[0].t>3000)trail.shift()}}
-      draw(lm,o.s)
-    }else ctx.clearRect(0,0,canvas.width,canvas.height);
+    const res=lmk.detectForVideo(video,ts),lm=res.landmarks&&res.landmarks[0],t=clock();
+    if(lm){const o=R.frame(lm,canvas.width,canvas.height,t);$('lost').hidden=!o.lost;
+      if(!o.lost){drawPose(o,lm);if(t-lastUI>250||t<lastUI){lastUI=t;renderNow(o);renderSigs();renderBase(t)}}}
+    else{ctx.clearRect(0,0,canvas.width,canvas.height);$('lost').hidden=false}
+    drawTrace()
   }
   requestAnimationFrame(loop)
 }
-function begin(m){mode=m;stage.classList.toggle('mirror',m==='cam');$('start').hidden=true;$('lbl').hidden=false;$('count').hidden=false;
-  eng.resetAll();trail=[];if(!running){running=true;requestAnimationFrame(loop)}}
-function fail(msg){$('start').hidden=false;$('lbl').hidden=true;$('count').hidden=true;$('err').hidden=false;$('err').textContent=msg}
-
-video.addEventListener('loadedmetadata',()=>{canvas.width=video.videoWidth;canvas.height=video.videoHeight;stage.style.aspectRatio=video.videoWidth+'/'+video.videoHeight});
-video.addEventListener('ended',()=>note('Filmen är slut. Hela setet finns till höger.'));
+async function keepAwake(){try{if(navigator.wakeLock&&!wake){wake=await navigator.wakeLock.request('screen');wake.addEventListener('release',()=>wake=null)}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&mode==='cam')keepAwake()});
+function begin(m){mode=m;R.reset();lastUI=0;$('start').hidden=true;$('tools').hidden=false;$('trace').hidden=false;$('sum').hidden=true;
+  stage.classList.toggle('mirror',m==='cam'&&facing==='user');if(!running){running=true;requestAnimationFrame(loop)}}
+function fail(msg){$('start').hidden=false;$('err').hidden=false;$('err').textContent=msg}
 async function startCam(){
-  if(!lmk)return;unlockVoice();
+  if(!lmk)return;
   try{
     if(video.srcObject)video.srcObject.getTracks().forEach(t=>t.stop());
     video.removeAttribute('src');video.controls=false;
     video.srcObject=await navigator.mediaDevices.getUserMedia({video:{facingMode:facing,height:{ideal:720}},audio:false});
-    await video.play();begin('cam');stage.classList.toggle('mirror',facing==='user');keepAwake();
+    await video.play();begin('cam');keepAwake();
     navigator.mediaDevices.enumerateDevices().then(d=>{$('flip').hidden=d.filter(x=>x.kind==='videoinput').length<2}).catch(()=>{});
-  }catch(e){
-    fail(e&&e.name==='NotAllowedError'?'Kameran är blockerad. Klicka på kameraikonen i adressfältet, välj Tillåt och ladda om sidan.'
-      :e&&e.name==='NotFoundError'?'Hittar ingen kamera. Kolla att webbkameran är inkopplad och inte används av ett annat program.'
-      :'Kameran gick inte att starta. Ladda om sidan och försök igen.')}
+  }catch(e){fail(e&&e.name==='NotAllowedError'?'Kameran är blockerad. Tillåt kameran för den här sidan i webbläsarens inställningar och ladda om.'
+    :e&&e.name==='NotFoundError'?'Hittar ingen kamera på den här enheten.':'Kameran gick inte att starta. Ladda om sidan och försök igen.')}
 }
+function openVideo(f){
+  if(!f)return;
+  if(!f.type.startsWith('video/')){fail('Det där var ingen film. Välj en videofil, till exempel MP4 eller MOV.');return}
+  if(!lmk){fail('Modellen laddar fortfarande. Vänta några sekunder.');return}
+  if(video.srcObject){video.srcObject.getTracks().forEach(t=>t.stop());video.srcObject=null}
+  if(wake){wake.release();wake=null}
+  video.src=URL.createObjectURL(f);video.controls=true;$('flip').hidden=true;
+  video.play().then(()=>begin('file')).catch(()=>fail('Filmen gick inte att spela upp. MP4 fungerar säkrast.'))
+}
+video.addEventListener('loadedmetadata',()=>{canvas.width=video.videoWidth;canvas.height=video.videoHeight;stage.style.aspectRatio=video.videoWidth+'/'+video.videoHeight});
+video.addEventListener('ended',()=>{summary();drawTrace()});
+video.addEventListener('pause',()=>{if(mode==='file'&&R.trace.length>20)summary()});
 $('cam').addEventListener('click',startCam);
 $('flip').addEventListener('click',()=>{facing=facing==='user'?'environment':'user';startCam()});
-function openVideo(f){
-  if(!f)return;unlockVoice();if(wake){wake.release();wake=null}
-  if(!f.type.startsWith('video/')){fail('Det där var ingen film. Välj en videofil, till exempel MP4 eller MOV från mobilen.');return}
-  if(!lmk){fail('Modellen laddar fortfarande. Vänta några sekunder och försök igen.');return}
-  if(video.srcObject){video.srcObject.getTracks().forEach(t=>t.stop());video.srcObject=null}
-  video.src=URL.createObjectURL(f);video.controls=true;
-  video.play().then(()=>{begin('file');note(`Analyserar ${f.name}`)}).catch(()=>fail('Filmen gick inte att spela upp i webbläsaren. MP4 fungerar säkrast. Filmer från iPhone kan behöva sparas som "Mest kompatibel".'))
-}
-document.querySelectorAll('.vidpick').forEach(inp=>inp.addEventListener('change',e=>{openVideo(e.target.files[0]);e.target.value=''}));
-const rig=$('rig');
-['dragenter','dragover'].forEach(k=>document.addEventListener(k,e=>{e.preventDefault();rig.classList.add('drag')}));
-['dragleave','drop'].forEach(k=>document.addEventListener(k,e=>{e.preventDefault();if(k==='drop'||!e.relatedTarget)rig.classList.remove('drag')}));
-document.addEventListener('drop',e=>openVideo(e.dataTransfer.files[0]));
+$('calib').addEventListener('click',()=>{R.startCalib(clock());renderBase(clock())});
+document.querySelectorAll('.pick').forEach(i=>i.addEventListener('change',e=>{openVideo(e.target.files[0]);e.target.value=''}));
+addEventListener('resize',drawTrace);
 
-$('ex').addEventListener('change',()=>{const v=$('ex').value;eng.forced=v==='auto'?null:v;lastExShown=null;showEx(eng.forced||(eng.cur&&eng.cur.ex))});
-$('newset').addEventListener('click',()=>{eng.forceNew=true;$('count').textContent='0';lights(null);$('repLbl').textContent='Nytt set';$('repSub').textContent='Kör när du är redo';$('why').textContent=''});
-$('say').addEventListener('click',()=>{voice=!voice;$('say').textContent='Röst: '+(voice?'på':'av');$('say').setAttribute('aria-pressed',voice)});
-$('fs').addEventListener('click',()=>{try{document.fullscreenElement?document.exitFullscreen():rig.requestFullscreen()}catch(e){}});
-$('rec').addEventListener('click',()=>{
-  if(!rec.length){note('Det finns inget inspelat än. Kör ett set först.');return}
-  const blob=new Blob([JSON.stringify({w:canvas.width,h:canvas.height,points:Object.keys(P),frames:rec,sets:eng.sets.map(s=>({ex:s.ex,reps:s.reps.length}))})],{type:'application/json'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='formkollen-inspelning.json';document.body.appendChild(a);a.click();a.remove()});
-$('copy').addEventListener('click',async()=>{
-  const txt='Formkollen, passet\n\n'+(eng.sets.length?eng.sets.map((st,i)=>{
-    if(st.ex==='hs')return `Set ${i+1}, Handstående:\n`+st.reps.map((r,k)=>`  Försök ${k+1}: ${f1(r.sec)} s, linje ${Math.round(r.line)}°`).join('\n');
-    return `Set ${i+1}, ${EX[st.ex].name}:\n`+derive(st).map(r=>`  Rep ${r.n}: upp ${f1(r.con)} s, ner ${f1(r.ecc)} s. ${[r.j.rom,r.j.form,r.ctrl].filter(Boolean).map(x=>x.txt).join(', ')}`).join('\n')}).join('\n\n'):'Inga reps registrerade.');
-  try{await navigator.clipboard.writeText(txt);$('copy').textContent='Kopierat'}catch(e){$('copy').textContent='Gick inte att kopiera'}
-  setTimeout(()=>$('copy').textContent='Kopiera passet',2000)
-});
-
-$('tip').textContent=AUTO_TIP;
-if(!document.fullscreenEnabled)$('fs').hidden=true;
 try{
   const fs=await FilesetResolver.forVisionTasks(WASM);
   const opts=d=>({baseOptions:{modelAssetPath:MODEL,delegate:d},runningMode:'VIDEO',numPoses:1});
   try{lmk=await PoseLandmarker.createFromOptions(fs,opts('GPU'))}catch(e){lmk=await PoseLandmarker.createFromOptions(fs,opts('CPU'))}
-  $('startTxt').textContent='Välj live eller en film du har spelat in.';$('cam').disabled=false;
-}catch(e){$('startTxt').textContent='';fail('Modellen gick inte att ladda. Kolla att datorn är ansluten till internet och ladda om sidan.')}
+  $('startTxt').textContent='Den som filmas ska veta om det. Allt räknas ut i den här enheten, ingenting sparas eller skickas.';$('cam').disabled=false;
+}catch(e){fail('Modellen gick inte att ladda. Kolla internetanslutningen och ladda om sidan.')}
 // ===== UI END =====
 }
 </script>
